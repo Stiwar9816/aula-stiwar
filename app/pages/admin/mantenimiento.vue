@@ -34,29 +34,37 @@ const textoUltimaCopia = computed(() => ultimaCopia.value
 const generando = ref(false)
 const hechas = ref(0)
 const fallidas = ref<string[]>([])
+const conRespaldo = ref<string[]>([])
 const total = ref(0)
+
+function anotar(nombre: string, r: { estado: string, motivo: string }) {
+  if (r.estado === 'fallo') fallidas.value.push(`${nombre} — ${r.motivo}`)
+  else if (r.estado === 'respaldo') conRespaldo.value.push(`${nombre} — ${r.motivo}`)
+}
 
 async function generarFaltantes() {
   if (!data.value) return
   generando.value = true
   hechas.value = 0
   fallidas.value = []
+  conRespaldo.value = []
   const clases = [...data.value.sinMiniatura.clases]
   const pons = [...data.value.sinMiniatura.ponencias]
   total.value = clases.length + pons.length
   try {
     for (const c of clases) {
       const { html } = await $fetch<{ html: string }>(`/api/admin/clases/${c.materia}/${c.numero}`)
-      if (!(await miniaturas.guardarClase(c.materia, c.numero, html))) fallidas.value.push(`Clase ${c.numero}: ${c.titulo}`)
+      anotar(`Clase ${c.numero}: ${c.titulo}`, await miniaturas.guardarClase(c.materia, c.numero, html, c.titulo))
       hechas.value++
     }
     for (const p of pons) {
       const { html } = await $fetch<{ html?: string }>(`/api/admin/ponencias/${p.slug}`)
-      if (!html || !(await miniaturas.guardarPonencia(p.slug, html))) fallidas.value.push(`Ponencia: ${p.titulo}`)
+      if (html) anotar(`Ponencia: ${p.titulo}`, await miniaturas.guardarPonencia(p.slug, html, p.titulo))
+      else fallidas.value.push(`Ponencia: ${p.titulo} — no tiene archivo HTML guardado`)
       hechas.value++
     }
     await refresh()
-    if (!fallidas.value.length) avisar('Miniaturas generadas')
+    if (!fallidas.value.length && !conRespaldo.value.length) avisar('Miniaturas generadas')
   } catch (e) {
     await manejarError(e)
   } finally {
@@ -181,9 +189,27 @@ async function generarFaltantes() {
           :key="f"
           class="text-small text-error"
         >
-          No se pudo dibujar: {{ f }}. Revisa que se vea bien en su vista previa.
+          No se pudo crear la miniatura de {{ f }}.
         </li>
       </ul>
+      <div
+        v-if="conRespaldo.length"
+        class="mt-4"
+        role="status"
+      >
+        <p class="text-small text-ink">
+          Estas clases no se dejaron dibujar y quedaron con una portada con su título:
+        </p>
+        <ul class="mt-1 space-y-1">
+          <li
+            v-for="f in conRespaldo"
+            :key="f"
+            class="text-small text-ink-muted"
+          >
+            {{ f }}
+          </li>
+        </ul>
+      </div>
 
       <UButton
         v-if="faltan > 0"

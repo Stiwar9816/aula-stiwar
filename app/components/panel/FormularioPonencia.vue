@@ -82,7 +82,7 @@ async function guardar() {
     }
     // Con HTML propio, la miniatura sale de la presentación (si falla, la ponencia queda guardada igual).
     if (quedaHtml && vistaPrevia.value && (archivo.value || !props.ponencia?.tieneMiniatura)) {
-      await miniaturas.guardarPonencia(slug, vistaPrevia.value)
+      await miniaturas.guardarPonencia(slug, vistaPrevia.value, form.value.titulo)
     }
     emit('guardado')
   } catch (e) {

@@ -26,11 +26,12 @@ const tieneMiniatura = ref(props.clase?.tieneMiniatura ?? false)
 async function regenerar() {
   if (!props.clase) return
   regenerando.value = true
-  const ok = await miniaturas.guardarClase(props.clase.materia, props.clase.numero, vistaPrevia.value)
+  const r = await miniaturas.guardarClase(props.clase.materia, props.clase.numero, vistaPrevia.value, estado.titulo)
   regenerando.value = false
-  tieneMiniatura.value = ok || tieneMiniatura.value
-  if (ok) avisar('Miniatura actualizada')
-  else await manejarError(new Error('No se pudo dibujar la presentación. Revisa que se vea bien en la vista previa.'))
+  tieneMiniatura.value = r.estado !== 'fallo' || tieneMiniatura.value
+  if (r.estado === 'dibujada') avisar('Miniatura actualizada')
+  else if (r.estado === 'respaldo') avisar(`Se guardó una portada con el título: la presentación no se pudo dibujar porque ${r.motivo}`)
+  else await manejarError(new Error(`No se pudo crear la miniatura: ${r.motivo}`))
 }
 
 watch(archivo, async (f) => {
@@ -64,7 +65,7 @@ async function guardar() {
       numero = (await $fetch<Presentacion>('/api/admin/clases', { method: 'POST', body: cuerpo })).numero
     }
     // Un HTML nuevo (o una clase que aún no tiene miniatura) pide otra. Si falla, la clase queda guardada igual.
-    if (archivo.value || !tieneMiniatura.value) await miniaturas.guardarClase(props.materia.slug, numero, vistaPrevia.value)
+    if (archivo.value || !tieneMiniatura.value) await miniaturas.guardarClase(props.materia.slug, numero, vistaPrevia.value, estado.titulo)
     emit('guardado')
   } catch (e) {
     await manejarError(e)
