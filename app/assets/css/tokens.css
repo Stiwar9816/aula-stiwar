@@ -1,0 +1,147 @@
+/*
+  Tokens de Aula Stiwar. Es el único sitio donde viven los valores de la
+  identidad visual: color, tipografía, espaciado, radios y sombras.
+  Para cambiar algo del aspecto, se cambia aquí. Nada más lleva valores sueltos.
+  Los nombres siguen la identidad visual publicada (tokens.json).
+*/
+
+:root {
+  /* Color (tema claro) */
+  --cl-surface-page: #F3FAFB;
+  --cl-surface-card: #FFFFFF;
+  --cl-surface-tint: #D7F0F4;
+  --cl-surface-inverse: #0B1F33;
+  --cl-ink: #0B1F33;
+  --cl-ink-muted: #3C5266;
+  --cl-ink-subtle: #4B6275;
+  --cl-on-inverse: #FFFFFF;
+  --cl-on-inverse-muted: #C5D4E0;
+  --cl-brand: #0A7C8E;
+  --cl-on-brand: #FFFFFF;
+  --cl-brand-text: #0A6F80;
+  --cl-accent: #F5A524;
+  --cl-on-accent: #1B1A14;
+  --cl-border-control: #6B8396;
+  --cl-hairline: #E1EAF0;
+  --cl-focus: #0A7C8E;
+  --cl-on-subject: #FFFFFF;
+  --cl-subject-1: #0A7C8E;
+  --cl-subject-1-text: #0A6F80;
+  --cl-subject-1-tint: #D7F0F4;
+  --cl-subject-2: #12805C;
+  --cl-subject-2-text: #0F6B45;
+  --cl-subject-2-tint: #DDF3E8;
+  --cl-subject-3: #6B3FD0;
+  --cl-subject-3-text: #5B2FC0;
+  --cl-subject-3-tint: #EEE8FB;
+  --cl-subject-4: #B4530A;
+  --cl-subject-4-text: #9A4508;
+  --cl-subject-4-tint: #FCEBDD;
+  --cl-subject-5: #1F5FBF;
+  --cl-subject-5-text: #1A52A8;
+  --cl-subject-5-tint: #E4EEFC;
+  --cl-success-text: #0F6B45;
+  --cl-success-tint: #DDF3E8;
+  --cl-warning-text: #7A5200;
+  --cl-warning-tint: #FFF0C2;
+
+  /* Tipografía */
+  --cl-font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cl-display-size: 60px;
+  --cl-display-leading: 63px;
+  --cl-display-weight: 800;
+  --cl-display-tracking: -0.02em;
+  --cl-title-1-size: 38px;
+  --cl-title-1-leading: 44px;
+  --cl-title-1-weight: 800;
+  --cl-title-2-size: 30px;
+  --cl-title-2-leading: 36px;
+  --cl-title-2-weight: 800;
+  --cl-title-3-size: 20px;
+  --cl-title-3-leading: 24px;
+  --cl-title-3-weight: 800;
+  --cl-subtitle-size: 18px;
+  --cl-subtitle-leading: 26px;
+  --cl-subtitle-weight: 700;
+  --cl-lead-size: 18px;
+  --cl-lead-leading: 29px;
+  --cl-lead-weight: 400;
+  --cl-body-size: 15px;
+  --cl-body-leading: 24px;
+  --cl-body-weight: 400;
+  --cl-body-strong-size: 15px;
+  --cl-body-strong-leading: 24px;
+  --cl-body-strong-weight: 600;
+  --cl-small-size: 14px;
+  --cl-small-leading: 21px;
+  --cl-small-weight: 400;
+  --cl-label-size: 14px;
+  --cl-label-leading: 20px;
+  --cl-label-weight: 600;
+  --cl-eyebrow-size: 13px;
+  --cl-eyebrow-leading: 18px;
+  --cl-eyebrow-weight: 600;
+  --cl-eyebrow-tracking: 0.18em;
+  --cl-badge-size: 13px;
+  --cl-badge-leading: 16px;
+  --cl-badge-weight: 700;
+
+  /* Espaciado (coincide con la escala de Tailwind: p-1 = 4px … p-18 = 72px) */
+  --cl-space-1: 4px;
+  --cl-space-2: 8px;
+  --cl-space-3: 12px;
+  --cl-space-4: 16px;
+  --cl-space-5: 20px;
+  --cl-space-6: 24px;
+  --cl-space-8: 32px;
+  --cl-space-10: 40px;
+  --cl-space-14: 56px;
+  --cl-space-18: 72px;
+
+  /* Radios */
+  --cl-radius-sm: 6px;
+  --cl-radius-md: 10px;
+  --cl-radius-lg: 16px;
+  --cl-radius-xl: 24px;
+  --cl-radius-pill: 999px;
+
+  /* Sombras */
+  --cl-shadow-card: 0 6px 20px rgba(11, 31, 51, 0.07);
+  --cl-shadow-float: 0 22px 44px rgba(11, 31, 51, 0.22);
+}
+
+.dark {
+  /* Color (tema oscuro): solo lo que cambia */
+  --cl-surface-page: #0B1722;
+  --cl-surface-card: #12202E;
+  --cl-surface-tint: #163A4D;
+  --cl-surface-inverse: #060E15;
+  --cl-ink: #E8F1F7;
+  --cl-ink-muted: #B3C5D3;
+  --cl-ink-subtle: #A3B8C8;
+  --cl-on-inverse: #E8F1F7;
+  --cl-on-inverse-muted: #A3B8C8;
+  --cl-brand: #2BC4D8;
+  --cl-on-brand: #04222B;
+  --cl-brand-text: #5CD3E4;
+  --cl-border-control: #7F98AB;
+  --cl-hairline: #223648;
+  --cl-focus: #4FD0E2;
+  --cl-subject-1-text: #5CD3E4;
+  --cl-subject-1-tint: #123A47;
+  --cl-subject-2-text: #4ADE9B;
+  --cl-subject-2-tint: #11382A;
+  --cl-subject-3-text: #B79CFF;
+  --cl-subject-3-tint: #2A2050;
+  --cl-subject-4-text: #FF9A55;
+  --cl-subject-4-tint: #3B2412;
+  --cl-subject-5-text: #7FB0FF;
+  --cl-subject-5-tint: #162E52;
+  --cl-success-text: #4ADE9B;
+  --cl-success-tint: #11382A;
+  --cl-warning-text: #FFD166;
+  --cl-warning-tint: #3A2E0B;
+
+  --cl-shadow-card: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --cl-shadow-float: 0 22px 44px rgba(0, 0, 0, 0.5);
+}

@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "./tokens.css";
+@import "./tema.css";

@@ -1,0 +1,139 @@
+/*
+  Puente entre los tokens (tokens.css) y las dos librerías de estilo.
+  Aquí no hay valores nuevos: solo referencias a variables --cl-*.
+
+  1. @theme: crea las clases de Tailwind (bg-surface-card, text-ink-muted,
+     text-title-1, shadow-card, rounded-lg …).
+  2. :root: apunta las variables --ui-* de Nuxt UI a los mismos tokens, así sus
+     componentes (UButton, UInput, UCard …) heredan la identidad sin tocarlos.
+*/
+
+@theme static {
+  --font-sans: var(--cl-font-sans);
+}
+
+@theme inline {
+  /* Color: bg-surface-page, text-ink, border-hairline, bg-subject-1-tint … */
+  --color-surface-page: var(--cl-surface-page);
+  --color-surface-card: var(--cl-surface-card);
+  --color-surface-tint: var(--cl-surface-tint);
+  --color-surface-inverse: var(--cl-surface-inverse);
+  --color-ink: var(--cl-ink);
+  --color-ink-muted: var(--cl-ink-muted);
+  --color-ink-subtle: var(--cl-ink-subtle);
+  --color-on-inverse: var(--cl-on-inverse);
+  --color-on-inverse-muted: var(--cl-on-inverse-muted);
+  --color-brand: var(--cl-brand);
+  --color-on-brand: var(--cl-on-brand);
+  --color-brand-text: var(--cl-brand-text);
+  --color-accent: var(--cl-accent);
+  --color-on-accent: var(--cl-on-accent);
+  --color-border-control: var(--cl-border-control);
+  --color-hairline: var(--cl-hairline);
+  --color-focus: var(--cl-focus);
+  --color-on-subject: var(--cl-on-subject);
+  --color-subject-1: var(--cl-subject-1);
+  --color-subject-1-text: var(--cl-subject-1-text);
+  --color-subject-1-tint: var(--cl-subject-1-tint);
+  --color-subject-2: var(--cl-subject-2);
+  --color-subject-2-text: var(--cl-subject-2-text);
+  --color-subject-2-tint: var(--cl-subject-2-tint);
+  --color-subject-3: var(--cl-subject-3);
+  --color-subject-3-text: var(--cl-subject-3-text);
+  --color-subject-3-tint: var(--cl-subject-3-tint);
+  --color-subject-4: var(--cl-subject-4);
+  --color-subject-4-text: var(--cl-subject-4-text);
+  --color-subject-4-tint: var(--cl-subject-4-tint);
+  --color-subject-5: var(--cl-subject-5);
+  --color-subject-5-text: var(--cl-subject-5-text);
+  --color-subject-5-tint: var(--cl-subject-5-tint);
+  --color-success-text: var(--cl-success-text);
+  --color-success-tint: var(--cl-success-tint);
+  --color-warning-text: var(--cl-warning-text);
+  --color-warning-tint: var(--cl-warning-tint);
+
+  /* Radios: reemplazan la escala de Nuxt UI para que rounded-sm/md/lg/xl valgan
+     exactamente lo que dice la identidad (rounded-full es el radio "pill"). */
+  --radius-sm: var(--cl-radius-sm);
+  --radius-md: var(--cl-radius-md);
+  --radius-lg: var(--cl-radius-lg);
+  --radius-xl: var(--cl-radius-xl);
+
+  /* Sombras: shadow-card, shadow-float */
+  --shadow-card: var(--cl-shadow-card);
+  --shadow-float: var(--cl-shadow-float);
+
+  /* Tipografía: text-display, text-title-1, text-body, text-label … */
+  --text-display: var(--cl-display-size);
+  --text-display--line-height: var(--cl-display-leading);
+  --text-display--font-weight: var(--cl-display-weight);
+  --text-display--letter-spacing: var(--cl-display-tracking);
+  --text-title-1: var(--cl-title-1-size);
+  --text-title-1--line-height: var(--cl-title-1-leading);
+  --text-title-1--font-weight: var(--cl-title-1-weight);
+  --text-title-2: var(--cl-title-2-size);
+  --text-title-2--line-height: var(--cl-title-2-leading);
+  --text-title-2--font-weight: var(--cl-title-2-weight);
+  --text-title-3: var(--cl-title-3-size);
+  --text-title-3--line-height: var(--cl-title-3-leading);
+  --text-title-3--font-weight: var(--cl-title-3-weight);
+  --text-subtitle: var(--cl-subtitle-size);
+  --text-subtitle--line-height: var(--cl-subtitle-leading);
+  --text-subtitle--font-weight: var(--cl-subtitle-weight);
+  --text-lead: var(--cl-lead-size);
+  --text-lead--line-height: var(--cl-lead-leading);
+  --text-lead--font-weight: var(--cl-lead-weight);
+  --text-body: var(--cl-body-size);
+  --text-body--line-height: var(--cl-body-leading);
+  --text-body--font-weight: var(--cl-body-weight);
+  --text-body-strong: var(--cl-body-strong-size);
+  --text-body-strong--line-height: var(--cl-body-strong-leading);
+  --text-body-strong--font-weight: var(--cl-body-strong-weight);
+  --text-small: var(--cl-small-size);
+  --text-small--line-height: var(--cl-small-leading);
+  --text-small--font-weight: var(--cl-small-weight);
+  --text-label: var(--cl-label-size);
+  --text-label--line-height: var(--cl-label-leading);
+  --text-label--font-weight: var(--cl-label-weight);
+  --text-eyebrow: var(--cl-eyebrow-size);
+  --text-eyebrow--line-height: var(--cl-eyebrow-leading);
+  --text-eyebrow--font-weight: var(--cl-eyebrow-weight);
+  --text-eyebrow--letter-spacing: var(--cl-eyebrow-tracking);
+  --text-badge: var(--cl-badge-size);
+  --text-badge--line-height: var(--cl-badge-leading);
+  --text-badge--font-weight: var(--cl-badge-weight);
+}
+
+/* Nuxt UI → tokens. Una sola vez: como --cl-* cambia en .dark, esto vale
+   para los dos temas sin repetirse. */
+:root {
+  --ui-radius: var(--cl-radius-sm);
+
+  --ui-primary: var(--cl-brand);
+
+  --ui-bg: var(--cl-surface-card);
+  --ui-bg-muted: var(--cl-surface-page);
+  --ui-bg-elevated: color-mix(in oklab, var(--cl-surface-tint) 55%, var(--cl-surface-card));
+  --ui-bg-accented: var(--cl-surface-tint);
+  --ui-bg-inverted: var(--cl-ink);
+
+  --ui-text-dimmed: var(--cl-ink-subtle);
+  --ui-text-muted: var(--cl-ink-muted);
+  --ui-text-toned: var(--cl-ink-muted);
+  --ui-text: var(--cl-ink);
+  --ui-text-highlighted: var(--cl-ink);
+  --ui-text-inverted: var(--cl-on-brand);
+
+  --ui-border: var(--cl-hairline);
+  --ui-border-muted: var(--cl-hairline);
+  --ui-border-accented: var(--cl-border-control);
+  --ui-border-inverted: var(--cl-ink);
+}
+
+@layer base {
+  /* Las tarjetas son blancas sobre un fondo de página con tinte. */
+  body {
+    background-color: var(--cl-surface-page);
+    color: var(--cl-ink);
+  }
+}
