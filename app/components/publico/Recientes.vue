@@ -22,11 +22,12 @@ const filas = computed(() => recientes(props.clases).flatMap((clase) => {
       />
       <div class="mt-8 flex flex-col gap-4">
         <PublicoFilaClase
-          v-for="fila in filas"
+          v-for="(fila, i) in filas"
           :key="`${fila.clase.materia}-${fila.clase.numero}`"
           :presentacion="fila.clase"
           :color="fila.materia.color"
           :materia-nombre="fila.materia.nombre"
+          :indice="i"
         />
       </div>
     </UContainer>

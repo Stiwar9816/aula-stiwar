@@ -1,4 +1,5 @@
 import type { Presentacion } from '../types/contenido'
+import { esSlugValido } from './validacion'
 
 export interface ClaseGuardada {
   materia: string
@@ -6,8 +7,6 @@ export interface ClaseGuardada {
 }
 
 export const LIMITE_RECIENTES = 4
-
-const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 /** Las últimas clases publicadas: fecha más nueva primero; si empatan, número mayor y luego materia. */
 export function recientes(clases: Presentacion[], limite: number = LIMITE_RECIENTES): Presentacion[] {
@@ -28,7 +27,7 @@ export function leerClaseGuardada(texto: string | null): ClaseGuardada | null {
   }
   if (typeof dato !== 'object' || dato === null || Array.isArray(dato)) return null
   const { materia, numero } = dato as Record<string, unknown>
-  if (typeof materia !== 'string' || materia.length > 60 || !SLUG.test(materia)) return null
+  if (typeof materia !== 'string' || !esSlugValido(materia)) return null
   if (typeof numero !== 'number' || !Number.isInteger(numero) || numero < 1 || numero > 999) return null
   return { materia, numero }
 }

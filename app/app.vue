@@ -7,7 +7,11 @@ useHead({
 })
 
 useSeoMeta({
-  description: SITIO.descripcion
+  description: SITIO.descripcion,
+  ogType: 'website',
+  ogImage: '/og-default.jpg',
+  ogImageWidth: 1200,
+  ogImageHeight: 630
 })
 </script>
 

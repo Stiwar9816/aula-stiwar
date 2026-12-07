@@ -21,4 +21,39 @@ export interface Presentacion {
   /** Fecha de la clase, formato AAAA-MM-DD. */
   fecha: string
   estado: EstadoPresentacion
+  /** Hay una miniatura guardada (se sirve en /m/<materia>/<numero>.jpg). */
+  tieneMiniatura?: boolean
+}
+
+/** Un archivo que acompaña una clase: taller, guía de comandos, plantilla… */
+export interface Adjunto {
+  id: string
+  materia: string
+  numero: number
+  nombre: string
+  tipo: string
+  /** Bytes del archivo original. */
+  tamano: number
+  creadoEn: string
+}
+
+/** Una materia con cuántas clases tiene publicadas y en borrador (solo se usa en el panel). */
+export type MateriaConCuentas = Materia & { publicadas: number, borradores: number }
+
+/** Una ponencia: su presentación vive en un enlace externo, en un HTML propio o en ambos. */
+export interface Ponencia {
+  slug: string
+  titulo: string
+  resumen: string
+  evento?: string
+  lugar?: string
+  anio?: number
+  /** Fecha exacta, AAAA-MM-DD, si se conoce. */
+  fecha?: string
+  enlace?: string
+  /** Imagen de portada (https) para la miniatura cuando no hay HTML propio. */
+  portada?: string
+  tieneHtml: boolean
+  tieneMiniatura?: boolean
+  estado: EstadoPresentacion
 }

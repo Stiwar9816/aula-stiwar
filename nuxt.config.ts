@@ -6,7 +6,8 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/ui',
     '@nuxt/image',
-    '@nuxtjs/seo'
+    '@nuxtjs/seo',
+    'nuxt-auth-utils'
   ],
 
   devtools: {
@@ -31,8 +32,16 @@ export default defineNuxtConfig({
     }
   },
 
+  // NUXT_ADMIN_EMAIL y NUXT_ADMIN_PASSWORD llenan esto en el servidor; nunca llegan al navegador.
+  runtimeConfig: {
+    admin: { email: '', password: '' },
+    public: { redes: { ...SITIO.redes } }
+  },
+
   routeRules: {
-    '/': { prerender: true }
+    '/': { isr: 300 },
+    '/materias/**': { isr: 300 },
+    '/ponencias': { isr: 300 }
   },
 
   compatibilityDate: '2026-06-30',
@@ -56,6 +65,11 @@ export default defineNuxtConfig({
     enabled: false
   },
   robots: {
-    disallow: ['/admin']
+    disallow: ['/admin', '/diseno', '/buscar']
+  },
+  // El mapa del sitio suma las clases y ponencias publicadas, que salen de la base de datos.
+  sitemap: {
+    sources: ['/api/__sitemap__/urls'],
+    exclude: ['/admin/**', '/diseno/**', '/buscar']
   }
 })

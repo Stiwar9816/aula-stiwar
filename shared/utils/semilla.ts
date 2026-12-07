@@ -16,3 +16,33 @@ export const PRESENTACIONES_MUESTRA: Presentacion[] = [
   { materia: 'electiva-iii', numero: 1, titulo: 'Qué es una base de datos NoSQL', resumen: 'Documentos, claves, columnas y grafos.', fecha: '2026-03-12', estado: 'publicada' },
   { materia: 'sistemas-inteligentes', numero: 1, titulo: 'Agentes y entornos', resumen: 'Percibir, decidir y actuar.', fecha: '2026-04-01', estado: 'borrador' }
 ]
+
+/** Ponencias de muestra, solo para ver el diseño mientras se desarrolla. */
+export const PONENCIAS_MUESTRA: (Omit<Ponencia, 'tieneHtml'> & { html?: string })[] = [
+  {
+    slug: 'predecir-para-decidir',
+    titulo: 'Predecir para decidir: modelos predictivos con software libre',
+    resumen: 'Cómo ayudan los modelos predictivos a resolver problemas cotidianos en contextos educativos, sociales y comunitarios.',
+    lugar: 'Quibdó',
+    anio: 2026,
+    enlace: 'https://slides.com/stiwar_asprilla/predecir-para-decidir',
+    estado: 'publicada'
+  },
+  {
+    slug: 'vuejs',
+    titulo: 'Vue.js: de la idea al impacto digital',
+    resumen: 'Introducción a Vue.js y a los beneficios de este framework progresivo de JavaScript.',
+    enlace: 'https://slides.com/stiwar_asprilla/vuejs',
+    estado: 'publicada'
+  },
+  {
+    slug: 'muestra-con-html',
+    titulo: 'Ponencia de muestra con archivo HTML',
+    resumen: 'Ejemplo de una ponencia cuya presentación vive dentro del sitio.',
+    evento: 'Encuentro de muestra',
+    lugar: 'Cali',
+    anio: 2025,
+    estado: 'publicada',
+    html: '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Muestra</title></head><body style="font-family:system-ui;padding:2rem"><h1>Ponencia de muestra</h1><p>Esta presentación está dentro del sitio.</p></body></html>'
+  }
+]

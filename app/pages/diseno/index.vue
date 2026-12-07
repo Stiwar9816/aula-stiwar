@@ -88,6 +88,7 @@ const clase: Presentacion = { materia: 'algoritmos-ii', numero: 3, titulo: 'Recu
         />
         <ComunEtiquetaEstado estado="publicada" />
         <ComunEtiquetaEstado estado="borrador" />
+        <ComunEtiquetaEstado estado="nueva" />
       </div>
       <div class="mt-4 grid max-w-xl gap-4">
         <UFormField

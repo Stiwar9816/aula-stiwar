@@ -17,6 +17,9 @@
   --cl-on-inverse: #FFFFFF;
   --cl-on-inverse-muted: #C5D4E0;
   --cl-brand: #0A7C8E;
+  /* Panel de marca del acceso: igual en claro y oscuro (solo se define aquí). */
+  --cl-panel-ini: #0A7C8E;
+  --cl-panel-fin: #081B2C;
   --cl-on-brand: #FFFFFF;
   --cl-brand-text: #0A6F80;
   --cl-accent: #F5A524;

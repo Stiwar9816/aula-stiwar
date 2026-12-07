@@ -4,11 +4,21 @@ useSeoMeta({
   description: SITIO.descripcion
 })
 
-// Provisional: cuando exista la base de datos, esto viene de la API.
-// En producción la lista va vacía para no publicar clases falsas.
-const materias = MATERIAS_SEMILLA
-const clases: Presentacion[] = import.meta.dev ? PRESENTACIONES_MUESTRA : []
-const clasesPublicadas = (slug: string) => clases.filter(c => c.materia === slug && c.estado === 'publicada').length
+const { data } = await useFetch('/api/materias', { default: () => ({ materias: [], clases: [] }) })
+const materias = computed(() => data.value.materias)
+const clases = computed<Presentacion[]>(() => data.value.clases)
+const { data: ponencias } = await useFetch<Ponencia[]>('/api/ponencias', { default: () => [] })
+
+// Datos estructurados: quién es el autor y dónde se le encuentra.
+const { redes } = useRuntimeConfig().public
+useSchemaOrg([
+  definePerson({
+    name: SITIO.autor,
+    jobTitle: SITIO.rol,
+    worksFor: { '@type': 'CollegeOrUniversity', 'name': 'Uniclaretiana' },
+    sameAs: [redes.github, redes.linkedin].filter(Boolean)
+  })
+])
 </script>
 
 <template>
@@ -36,6 +46,8 @@ const clasesPublicadas = (slug: string) => clases.filter(c => c.materia === slug
       :materias="materias"
     />
 
+    <PublicoPonencias :ponencias="ponencias" />
+
     <section
       id="materias"
       class="scroll-mt-20 py-10"
@@ -47,10 +59,11 @@ const clasesPublicadas = (slug: string) => clases.filter(c => c.materia === slug
         />
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <PublicoTarjetaMateria
-            v-for="materia in materias"
+            v-for="(materia, i) in materias"
             :key="materia.slug"
             :materia="materia"
-            :clases="clasesPublicadas(materia.slug)"
+            :clases="materia.publicadas"
+            :indice="i"
           />
         </div>
       </UContainer>

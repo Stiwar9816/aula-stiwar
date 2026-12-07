@@ -2,7 +2,8 @@
 import type { NavigationMenuItem } from '@nuxt/ui'
 
 const enlaces: NavigationMenuItem[] = [
-  { label: 'Materias', to: '/#materias' }
+  { label: 'Materias', to: '/#materias' },
+  { label: 'Ponencias', to: '/ponencias' }
 ]
 </script>
 
@@ -27,6 +28,7 @@ const enlaces: NavigationMenuItem[] = [
     />
 
     <template #right>
+      <PublicoBuscador />
       <UColorModeButton />
     </template>
 

@@ -16,11 +16,17 @@ export const ICONOS = {
 
   // Contenido
   presentacion: 'i-lucide-presentation',
+  ponencia: 'i-lucide-mic',
   materia: 'i-lucide-book-open',
   lista: 'i-lucide-list',
   archivo: 'i-lucide-file-code',
   borrador: 'i-lucide-file-pen',
   calendario: 'i-lucide-calendar',
+  adjunto: 'i-lucide-paperclip',
+  descargar: 'i-lucide-download',
+  copia: 'i-lucide-hard-drive-download',
+  imagen: 'i-lucide-image',
+  nueva: 'i-lucide-sparkles',
 
   // Acciones
   buscar: 'i-lucide-search',
@@ -56,12 +62,15 @@ export const ICONOS = {
   candado: 'i-lucide-lock',
   ajustes: 'i-lucide-settings',
   panel: 'i-lucide-layout-dashboard',
+  arriba: 'i-lucide-arrow-up',
+  abajo: 'i-lucide-arrow-down',
 
   // Beneficios
   reloj: 'i-lucide-clock',
   celular: 'i-lucide-smartphone',
   abierto: 'i-lucide-lock-open',
-  actualizar: 'i-lucide-refresh-cw'
+  actualizar: 'i-lucide-refresh-cw',
+  herramienta: 'i-lucide-wrench'
 } as const satisfies Record<string, `i-lucide-${string}`>
 
 export type NombreIcono = keyof typeof ICONOS

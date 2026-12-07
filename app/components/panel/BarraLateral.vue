@@ -1,22 +1,20 @@
 <script setup lang="ts">
 const items: { etiqueta: string, to: string, icono: NombreIcono }[] = [
-  { etiqueta: 'Presentaciones', to: '/admin', icono: 'presentacion' },
+  { etiqueta: 'Resumen', to: '/admin', icono: 'panel' },
   { etiqueta: 'Materias', to: '/admin/materias', icono: 'materia' },
-  { etiqueta: 'Subir presentación', to: '/admin/subir', icono: 'subir' }
+  { etiqueta: 'Ponencias', to: '/admin/ponencias', icono: 'ponencia' },
+  { etiqueta: 'Mantenimiento', to: '/admin/mantenimiento', icono: 'herramienta' }
 ]
 </script>
 
 <template>
   <aside class="flex w-64 shrink-0 flex-col bg-surface-inverse p-5 text-on-inverse">
-    <!-- Las rutas /admin existen cuando se construya el panel. -->
-    <!-- eslint-disable link-checker/valid-route -->
     <NuxtLink
       to="/admin"
       class="rounded-lg focus-visible:outline-2 focus-visible:outline-focus"
     >
       <MarcaLogo class="[&_span]:!text-on-inverse [&_span:last-child_span:last-child]:!text-on-inverse-muted" />
     </NuxtLink>
-    <!-- eslint-enable link-checker/valid-route -->
 
     <nav
       class="mt-10 flex flex-col gap-1"
