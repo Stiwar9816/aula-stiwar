@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { buscar, normalizar } from './busqueda'
-import type { EntradaBusqueda } from './busqueda'
+import { buscar, normalizar } from '../../../../shared/utils/busqueda'
+import type { EntradaBusqueda } from '../../../../shared/utils/busqueda'
 
 const e = (tipo: EntradaBusqueda['tipo'], titulo: string, detalle = '', texto = ''): EntradaBusqueda => ({ tipo, titulo, detalle, texto, href: `/${titulo}` })
 

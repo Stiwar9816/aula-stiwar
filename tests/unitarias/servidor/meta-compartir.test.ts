@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { inyectarMeta } from './meta-compartir'
+import { inyectarMeta } from '../../../server/utils/meta-compartir'
 
 const d = { titulo: 'Clase "1" <b>', descripcion: 'Resumen & más', imagen: 'https://x.test/m/a/1.jpg', ancho: 960, alto: 540, url: 'https://x.test/p/a/1/', sitio: 'Aula' }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { extraerJpegBase64, LIMITE_MINIATURA_BASE64 } from './miniatura'
+import { extraerJpegBase64, LIMITE_MINIATURA_BASE64 } from '../../../../shared/utils/miniatura'
 
 describe('extraerJpegBase64', () => {
   it('quita el prefijo data: y devuelve el base64', () => {

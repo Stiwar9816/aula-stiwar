@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { esReciente, fechaCorta } from './fechas'
+import { esReciente, fechaCorta } from '../../../../shared/utils/fechas'
 
 const hoy = new Date(2026, 11, 7, 15, 0)
 

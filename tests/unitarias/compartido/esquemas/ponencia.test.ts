@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { esquemaPonencia } from './contenido'
+import { esquemaPonencia } from '../../../../shared/schemas/contenido'
 
 const base = { titulo: 'Predecir para decidir', resumen: '', estado: 'borrador' }
 

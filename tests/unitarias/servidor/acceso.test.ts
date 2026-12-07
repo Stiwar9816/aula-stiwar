@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { credencialesValidas, limitadorIntentos } from './acceso'
+import { credencialesValidas, limitadorIntentos } from '../../../server/utils/acceso'
 
 const esperado = { correo: 'stiwar@ejemplo.co', clave: 'una-clave-larga-123' }
 

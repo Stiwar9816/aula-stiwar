@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { advertenciasHtml, diagnosticarArchivoHtml, formaDeEntrega, formatoPeso, limpiarNombreArchivo, validarAdjunto } from './archivos'
+import { advertenciasHtml, diagnosticarArchivoHtml, formaDeEntrega, formatoPeso, limpiarNombreArchivo, validarAdjunto } from '../../../../shared/utils/archivos'
 
 const bytes = (t: string) => new TextEncoder().encode(t)
 const OK = '<!DOCTYPE html><html><body>hola</body></html>'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cabecerasClase } from './respuesta-clase'
+import { cabecerasClase } from '../../../server/utils/respuesta-clase'
 
 describe('cabecerasClase', () => {
   const fecha = new Date('2026-03-14T15:00:00Z')

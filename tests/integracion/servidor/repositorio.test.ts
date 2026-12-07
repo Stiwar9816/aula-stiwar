@@ -2,9 +2,9 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { PGlite } from '@electric-sql/pglite'
 import { drizzle } from 'drizzle-orm/pglite'
 import { migrate } from 'drizzle-orm/pglite/migrator'
-import { esquema } from '../db/esquema'
-import * as repo from './repositorio'
-import type { Materia } from '../../shared/types/contenido'
+import { esquema } from '../../../server/db/esquema'
+import * as repo from '../../../server/utils/repositorio'
+import type { Materia } from '../../../shared/types/contenido'
 
 const HTML = '<!DOCTYPE html><html><body>hola</body></html>'
 const materia = (slug: string, extra: Partial<Materia> = {}): Materia => ({

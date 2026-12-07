@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { Presentacion } from '../types/contenido'
-import { leerClaseGuardada, recientes, resolverUltima } from './portada'
+import type { Presentacion } from '../../../../shared/types/contenido'
+import { leerClaseGuardada, recientes, resolverUltima } from '../../../../shared/utils/portada'
 
 function clase(materia: string, numero: number, fecha: string, estado: Presentacion['estado'] = 'publicada'): Presentacion {
   return { materia, numero, titulo: `${materia} ${numero}`, resumen: 'resumen', fecha, estado }

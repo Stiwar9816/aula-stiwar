@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { anioDeFecha, detallePonencia, esUrlHttps, esSlugReservado, rutaPonencia } from './ponencia'
+import { anioDeFecha, detallePonencia, esUrlHttps, esSlugReservado, rutaPonencia } from '../../../../shared/utils/ponencia'
 
 describe('esUrlHttps', () => {
   it('acepta enlaces https', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { esHostPublico, extraerDatosEnlace } from './datos-enlace'
+import { esHostPublico, extraerDatosEnlace } from '../../../server/utils/datos-enlace'
 
 const BASE = 'https://slides.com/stiwar_asprilla/vuejs'
 

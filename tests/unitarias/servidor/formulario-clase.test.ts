@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { leerFormularioClase } from './formulario-clase'
-import { LIMITE_HTML_BYTES } from '../../shared/utils/validacion'
+import { leerFormularioClase } from '../../../server/utils/formulario-clase'
+import { LIMITE_HTML_BYTES } from '../../../shared/utils/validacion'
 
 const campo = (name: string, valor: string) => ({ name, data: Buffer.from(valor) })
 const archivo = (contenido: string | Buffer, filename = 'clase.html') => ({

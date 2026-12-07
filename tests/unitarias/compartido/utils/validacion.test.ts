@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { esSlugValido, LIMITE_HTML_BYTES, siguienteNumero, slugificar, validarHtml } from './validacion'
-import { esquemaMateria, esquemaPresentacionEditable } from '../schemas/contenido'
+import { esSlugValido, LIMITE_HTML_BYTES, siguienteNumero, slugificar, validarHtml } from '../../../../shared/utils/validacion'
+import { esquemaMateria, esquemaPresentacionEditable } from '../../../../shared/schemas/contenido'
 
 describe('slugificar', () => {
   it('pasa a minúsculas y une con guiones', () => {

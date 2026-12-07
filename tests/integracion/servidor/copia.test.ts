@@ -3,9 +3,9 @@ import { PGlite } from '@electric-sql/pglite'
 import { drizzle } from 'drizzle-orm/pglite'
 import { migrate } from 'drizzle-orm/pglite/migrator'
 import { strFromU8, unzipSync } from 'fflate'
-import { esquema } from '../db/esquema'
-import { crearCopia, restaurarCopia } from './copia'
-import * as repo from './repositorio'
+import { esquema } from '../../../server/db/esquema'
+import { crearCopia, restaurarCopia } from '../../../server/utils/copia'
+import * as repo from '../../../server/utils/repositorio'
 
 const HTML = '<!DOCTYPE html><html><body>hola ñandú</body></html>'
 
