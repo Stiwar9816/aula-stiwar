@@ -29,8 +29,8 @@ const { data: ponencias } = await useFetch<Ponencia[]>('/api/ponencias', { defau
       v-else
       class="mt-10"
       icono="ponencia"
-      titulo="Aún no hay ponencias publicadas"
-      descripcion="Cuando suba una ponencia, la presentación aparecerá aquí."
+      titulo="Todavía no hay ponencias"
+      descripcion="Cuando publique una ponencia, su presentación aparecerá aquí."
     />
   </UContainer>
 </template>

@@ -10,8 +10,8 @@ const caracteres = computed(() => codigo.value.split(''))
 
 const titulo = computed(() => noExiste.value ? 'Esta página no existe' : 'Algo salió mal')
 const descripcion = computed(() => noExiste.value
-  ? 'Puede que el enlace tenga un error o que la clase ya no esté publicada. Revisa la dirección o vuelve al inicio para buscarla por materia.'
-  : 'No pudimos cargar esta página. Intenta de nuevo en un momento.')
+  ? 'Puede que el enlace tenga un error o que la clase ya no esté publicada. Revisa la dirección o busca el contenido desde el inicio.'
+  : 'No se pudo cargar esta página. Inténtalo de nuevo en unos minutos.')
 
 useSeoMeta({ title: noExiste.value ? 'Página no encontrada' : 'Algo salió mal', robots: 'noindex' })
 

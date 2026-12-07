@@ -55,8 +55,8 @@ useSeoMeta({
       <ComunEstadoVacio
         v-if="clases.length === 0"
         icono="presentacion"
-        titulo="Aún no hay clases publicadas"
-        descripcion="Las presentaciones aparecerán aquí a medida que se den las clases."
+        titulo="Todavía no hay clases publicadas"
+        descripcion="Las presentaciones se irán publicando a medida que avance la materia."
       />
     </div>
 
@@ -68,8 +68,8 @@ useSeoMeta({
     >
       <ComunTituloSeccion
         eyebrow="Materiales"
-        titulo="Para usar durante la materia"
-        descripcion="Talleres, guías de comandos y otros archivos de cada clase."
+        titulo="Materiales de apoyo"
+        descripcion="Talleres, guías de comandos y otros archivos para consultar durante la materia."
       />
       <div class="mt-8 grid gap-4 md:grid-cols-2">
         <div

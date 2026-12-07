@@ -80,7 +80,7 @@ const textoBorrado = computed(() => {
     <ComunEstadoVacio
       v-if="lista.length === 0"
       icono="materia"
-      titulo="Aún no hay materias"
+      titulo="Todavía no hay materias"
       descripcion="Crea la primera y después sube sus presentaciones."
     />
 

@@ -32,10 +32,10 @@ async function entrar() {
   >
     <div>
       <h1 class="text-title-1 text-ink">
-        Bienvenido
+        Acceso al panel
       </h1>
       <p class="mt-2 text-body text-ink-muted">
-        Entra con tu correo para administrar las clases.
+        Inicia sesión con tu correo y tu clave para administrar el contenido.
       </p>
     </div>
 

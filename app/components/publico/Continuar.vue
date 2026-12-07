@@ -29,14 +29,14 @@ const materia = computed(() => props.materias.find(m => m.slug === clase.value?.
     </p>
     <div class="flex items-center gap-2">
       <UButton
-        label="Abrir"
+        label="Continuar"
         :to="`/p/${clase.materia}/${clase.numero}/`"
         external
         :trailing-icon="ICONOS.flecha"
         size="sm"
       />
       <UButton
-        label="Quitar"
+        label="Ahora no"
         color="neutral"
         variant="ghost"
         size="sm"

@@ -37,7 +37,7 @@ const nombreDe = (slug: string) => materias.value?.find(m => m.slug === slug)?.n
     <ComunEstadoVacio
       v-if="!hayContenido"
       icono="materia"
-      titulo="Aún no hay materias"
+      titulo="Todavía no hay materias"
       descripcion="Crea la primera materia y después sube sus presentaciones."
     >
       <UButton

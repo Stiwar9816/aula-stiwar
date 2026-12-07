@@ -17,8 +17,8 @@ const filas = computed(() => recientes(props.clases).flatMap((clase) => {
   >
     <UContainer>
       <ComunTituloSeccion
-        eyebrow="Recientes"
-        titulo="Publicadas hace poco"
+        eyebrow="Novedades"
+        titulo="Clases publicadas recientemente"
       />
       <div class="mt-8 flex flex-col gap-4">
         <PublicoFilaClase

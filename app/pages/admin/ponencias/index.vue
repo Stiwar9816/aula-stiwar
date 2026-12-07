@@ -52,7 +52,7 @@ async function borrar() {
     <ComunEstadoVacio
       v-if="lista.length === 0"
       icono="ponencia"
-      titulo="Aún no hay ponencias"
+      titulo="Todavía no hay ponencias"
       descripcion="Agrega la primera con el enlace de Slides.com o subiendo su HTML."
     >
       <UButton

@@ -79,7 +79,7 @@ function abrirActivo() {
       size="xl"
       :icon="ICONOS.buscar"
       :autofocus="autoenfocar"
-      placeholder="Busca una clase, un tema o un archivo"
+      placeholder="Busca una clase, un tema o un material"
       aria-label="Buscar en el sitio"
       autocomplete="off"
       enterkeyhint="search"
@@ -98,19 +98,19 @@ function abrirActivo() {
         v-if="!hayConsulta"
         class="px-1 py-6 text-center text-body text-ink-muted"
       >
-        Escribe al menos dos letras. Puedes buscar por tema, por materia o por el nombre de un archivo.
+        Escribe al menos dos letras. Puedes buscar por tema, materia o nombre de archivo.
       </p>
       <p
         v-else-if="fallo"
         class="px-1 py-6 text-center text-body text-error"
       >
-        No se pudo buscar ahora. Intenta de nuevo en un momento.
+        La búsqueda no respondió. Inténtalo de nuevo en unos segundos.
       </p>
       <p
         v-else-if="!cargando && !planos.length"
         class="px-1 py-6 text-center text-body text-ink-muted"
       >
-        No encontré nada para «{{ q.trim() }}». Prueba con otra palabra.
+        No hay resultados para «{{ q.trim() }}». Prueba con otra palabra o con menos letras.
       </p>
 
       <section

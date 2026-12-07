@@ -15,7 +15,7 @@ function alConsultar(q: string) {
     <ComunTituloSeccion
       eyebrow="Buscar"
       titulo="¿Qué estás buscando?"
-      descripcion="Clases, materias, ponencias y los archivos de cada clase."
+      descripcion="Busca entre clases, materias, ponencias y materiales de apoyo."
     />
     <div class="mt-8">
       <PublicoPanelBusqueda

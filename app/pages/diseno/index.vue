@@ -120,7 +120,7 @@ const clase: Presentacion = { materia: 'algoritmos-ii', numero: 3, titulo: 'Recu
       <div class="mt-5">
         <ComunEstadoVacio
           icono="presentacion"
-          titulo="Aún no hay clases publicadas"
+          titulo="Todavía no hay clases publicadas"
           descripcion="Las presentaciones aparecerán aquí a medida que se den las clases."
         />
       </div>

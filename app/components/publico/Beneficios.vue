@@ -1,9 +1,9 @@
 <script setup lang="ts">
 const beneficios: { icono: NombreIcono, titulo: string, texto: string }[] = [
-  { icono: 'reloj', titulo: 'A cualquier hora', texto: 'Abre la clase cuando la necesites, antes de un examen o después de faltar.' },
-  { icono: 'abierto', titulo: 'Sin cuenta ni contraseña', texto: 'Entras y la abres.' },
-  { icono: 'celular', titulo: 'En el celular o en el computador', texto: 'Se adapta a la pantalla que tengas a mano.' },
-  { icono: 'actualizar', titulo: 'Siempre la versión vigente', texto: 'Si corrijo una clase, todos ven la corrección.' }
+  { icono: 'reloj', titulo: 'Disponible cuando lo necesites', texto: 'Repasa antes de un parcial o ponte al día si faltaste a clase.' },
+  { icono: 'abierto', titulo: 'Sin cuenta ni contraseña', texto: 'Abres la presentación desde el enlace, sin registrarte.' },
+  { icono: 'celular', titulo: 'Celular o computador', texto: 'Cada presentación se adapta al tamaño de tu pantalla.' },
+  { icono: 'actualizar', titulo: 'Siempre actualizado', texto: 'Si corrijo o amplío una clase, todos ven la versión nueva.' }
 ]
 </script>
 
