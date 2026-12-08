@@ -18,7 +18,7 @@ interface DatosCopia {
   adjuntos: Array<Adjunto & { archivo: string }>
 }
 
-const LEEME = `COPIA DE SEGURIDAD DE AULA STIWAR
+const LEEME = `COPIA DE SEGURIDAD DE AULOTECA
 
 Qué hay aquí
 - datos.json: materias, clases, ponencias y la lista de archivos, con todos sus datos.
@@ -105,7 +105,7 @@ export interface ResumenRestauracion { materias: number, clases: number, ponenci
 export async function restaurarCopia(db: Db, zip: Uint8Array): Promise<ResumenRestauracion> {
   const archivos = unzipSync(zip)
   const crudo = archivos['datos.json']
-  if (!crudo) throw new Error('Este ZIP no es una copia de Aula Stiwar: falta datos.json.')
+  if (!crudo) throw new Error('Este ZIP no es una copia de Auloteca: falta datos.json.')
   const datos = JSON.parse(strFromU8(crudo)) as DatosCopia
   if (datos.version !== VERSION_COPIA) throw new Error(`La copia es de la versión ${datos.version} y este proyecto lee la ${VERSION_COPIA}.`)
 

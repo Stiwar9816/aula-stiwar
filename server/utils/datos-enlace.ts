@@ -64,7 +64,7 @@ export async function traerDatosEnlace(enlace: string): Promise<DatosEnlace | nu
     const r = await fetch(url, {
       signal: AbortSignal.timeout(4000),
       redirect: 'follow',
-      headers: { 'user-agent': 'AulaStiwar/1.0 (+vista previa de enlace)', 'accept': 'text/html' }
+      headers: { 'user-agent': 'Auloteca/1.0 (+vista previa de enlace)', 'accept': 'text/html' }
     })
     // Si una redirección llevó a un sitio interno, no se lee nada.
     if (!esHostPublico(new URL(r.url || enlace).hostname)) return null

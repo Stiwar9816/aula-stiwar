@@ -30,7 +30,11 @@
       </aside>
 
       <div class="flex flex-col justify-center p-3 pt-6 sm:p-10 lg:p-10">
-        <MarcaLogo class="mb-8" />
+        <MarcaLogo
+          variante="completo"
+          tamano="lg"
+          class="mb-8"
+        />
         <slot />
         <NuxtLink
           to="/"

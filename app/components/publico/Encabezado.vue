@@ -16,9 +16,9 @@ const enlaces: NavigationMenuItem[] = [
       <NuxtLink
         to="/"
         class="rounded-lg focus-visible:outline-2 focus-visible:outline-focus"
-        aria-label="Aula Stiwar, ir al inicio"
+        :aria-label="`${SITIO.nombre}, ir al inicio`"
       >
-        <MarcaLogo />
+        <MarcaLogo alt="" />
       </NuxtLink>
     </template>
 

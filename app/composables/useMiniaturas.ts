@@ -126,7 +126,7 @@ export function useMiniaturas() {
     visibles.forEach((l, i) => c.fillText(l, 80, (lienzo.height - alto) / 2 + i * 70))
     c.font = '500 28px system-ui, sans-serif'
     c.globalAlpha = 0.8
-    c.fillText('Aula Stiwar', 80, lienzo.height - 80)
+    c.fillText(SITIO.nombre, 80, lienzo.height - 80)
     return lienzo.toDataURL('image/jpeg', 0.85).replace(/^data:image\/jpeg;base64,/, '')
   }
 

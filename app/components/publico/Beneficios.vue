@@ -10,7 +10,7 @@ const beneficios: { icono: NombreIcono, titulo: string, texto: string }[] = [
 <template>
   <section
     class="py-10"
-    aria-label="Por qué usar Aula Stiwar"
+    aria-label="Por qué usar Auloteca"
   >
     <UContainer>
       <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">

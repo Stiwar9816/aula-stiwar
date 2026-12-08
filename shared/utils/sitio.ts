@@ -1,6 +1,7 @@
 /** Datos del sitio en un solo lugar. Se usan en la cabecera, el pie y el SEO. */
 export const SITIO = {
-  nombre: 'Aula Stiwar',
+  nombre: 'Auloteca',
+  lema: 'Biblioteca de presentaciones',
   autor: 'Stiwar Asprilla',
   rol: 'Ingeniero de Sistemas y especialista en seguridad de la información',
   programa: 'Ingeniería de Sistemas · Uniclaretiana',

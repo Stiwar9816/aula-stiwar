@@ -12,8 +12,12 @@ const items: { etiqueta: string, to: string, icono: NombreIcono }[] = [
     <NuxtLink
       to="/admin"
       class="rounded-lg focus-visible:outline-2 focus-visible:outline-focus"
+      :aria-label="`${SITIO.nombre}, resumen del panel`"
     >
-      <MarcaLogo class="[&_span]:!text-on-inverse [&_span:last-child_span:last-child]:!text-on-inverse-muted" />
+      <MarcaLogo
+        sobre-oscuro
+        alt=""
+      />
     </NuxtLink>
 
     <nav

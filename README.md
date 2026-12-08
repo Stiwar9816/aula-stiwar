@@ -1,4 +1,4 @@
-# Aula Stiwar
+# Auloteca
 
 Sitio donde publico las presentaciones de mis clases de Ingeniería de Sistemas, para que los estudiantes las abran cuando quieran. Tiene una parte pública y un panel privado para subirlas.
 
