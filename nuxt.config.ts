@@ -46,6 +46,15 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2026-06-30',
 
+  vite: {
+    build: {
+      // Aviso informativo de Vite 8 sobre el tiempo de los plugins; no indica ningún problema.
+      rolldownOptions: { checks: { pluginTimings: false } }
+    }
+  },
+  // Sin contenido pensado para asistentes de IA (llms.txt, versión en Markdown): ese módulo se lleva mal con isr.
+  aiReady: { enabled: false },
+
   eslint: {
     config: {
       stylistic: {
@@ -71,5 +80,8 @@ export default defineNuxtConfig({
   sitemap: {
     sources: ['/api/__sitemap__/urls'],
     exclude: ['/admin/**', '/diseno/**', '/buscar']
-  }
+  },
+  // Sin protección de versiones: las páginas con caché (isr) no pueden convivir con la cookie que esta pone
+  // en cada documento. Si alguien tiene la página abierta durante una publicación, basta con recargar.
+  skewProtection: { enabled: false }
 })
