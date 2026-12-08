@@ -7,7 +7,8 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@nuxt/image',
     '@nuxtjs/seo',
-    'nuxt-auth-utils'
+    'nuxt-auth-utils',
+    '@vercel/speed-insights'
   ],
 
   devtools: {
@@ -41,7 +42,19 @@ export default defineNuxtConfig({
   routeRules: {
     '/': { isr: 300 },
     '/materias/**': { isr: 300 },
-    '/ponencias': { isr: 300 }
+    '/ponencias': { isr: 300 },
+    // Cabeceras básicas para todo el sitio. No se prohíbe el iframe aquí: las presentaciones se muestran dentro de él.
+    '/**': {
+      headers: {
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+      }
+    },
+    // El panel no se guarda en cachés, no se indexa y no puede incrustarse en otra página.
+    '/admin/**': {
+      headers: { 'X-Frame-Options': 'DENY', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }
+    }
   },
 
   compatibilityDate: '2026-06-30',
