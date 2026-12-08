@@ -2,8 +2,17 @@ allowBuilds:
   '@parcel/watcher': false
   '@tailwindcss/oxide': false
   esbuild: false
+  pnpm: true
   unrs-resolver: false
   vue-demi: false
 
 minimumReleaseAgeExclude:
   - '@nuxt/ui'
+
+permissions:
+  '@nuxtjs/seo':
+    skills: true
+
+skills:
+  dirs:
+    - .claude/skills
