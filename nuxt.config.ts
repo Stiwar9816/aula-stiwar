@@ -59,6 +59,14 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2026-06-30',
 
+  nitro: {
+    vercel: {
+      // Token con el que el panel pide a Vercel regenerar las páginas con caché (ver server/utils/revalidar.ts).
+      // Vercel exige al menos 32 caracteres. Sin la variable, las páginas se renuevan solo al vencer isr.
+      config: { bypassToken: process.env.ISR_BYPASS_TOKEN }
+    }
+  },
+
   vite: {
     build: {
       // Aviso informativo de Vite 8 sobre el tiempo de los plugins; no indica ningún problema.

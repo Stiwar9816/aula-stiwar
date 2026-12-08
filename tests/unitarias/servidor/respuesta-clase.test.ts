@@ -8,7 +8,7 @@ describe('cabecerasClase', () => {
     const h = cabecerasClase(fecha)
     expect(h['Content-Type']).toBe('text/html; charset=utf-8')
     expect(h['Content-Security-Policy']).toBe('sandbox allow-scripts')
-    expect(h['Cache-Control']).toBe('public, s-maxage=300, stale-while-revalidate=86400')
+    expect(h['Cache-Control']).toBe('public, s-maxage=60, stale-while-revalidate=60')
     expect(h['X-Content-Type-Options']).toBe('nosniff')
     expect(h['Last-Modified']).toBe('Sat, 14 Mar 2026 15:00:00 GMT')
   })

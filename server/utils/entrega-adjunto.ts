@@ -13,7 +13,7 @@ export function cabecerasAdjunto(nombre: string, actualizado: Date, tamano: numb
     'Content-Disposition': `${enLinea ? 'inline' : 'attachment'}; filename="${fallback}"; filename*=UTF-8''${encodeURIComponent(nombre)}`,
     'Content-Security-Policy': 'sandbox',
     'X-Content-Type-Options': 'nosniff',
-    'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=86400',
+    'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=60',
     'ETag': `W/"${actualizado.getTime()}-${tamano}"`
   }
 }

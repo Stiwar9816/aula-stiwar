@@ -10,6 +10,8 @@ export default defineEventHandler(async (event) => {
   const db = await useDb()
   if (!(await obtenerMateria(db, slug))) throw createError({ statusCode: 404, statusMessage: 'Materia no encontrada' })
 
+  const clase = await crearPresentacion(db, { ...datos, materia: slug, html })
+  await revalidar(event, { materias: [slug] })
   setResponseStatus(event, 201)
-  return crearPresentacion(db, { ...datos, materia: slug, html })
+  return clase
 })

@@ -18,8 +18,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Demasiados archivos', message: `Cada clase admite hasta ${MAX_ADJUNTOS_POR_CLASE} archivos. Borra alguno antes de subir otro.` })
   }
 
-  setResponseStatus(event, 201)
-  return crearAdjunto(db, {
+  const adjunto = await crearAdjunto(db, {
     materia,
     numero,
     nombre,
@@ -27,4 +26,7 @@ export default defineEventHandler(async (event) => {
     tamano: parte.data.length,
     contenido: parte.data.toString('base64')
   })
+  await revalidar(event, { materias: [materia] })
+  setResponseStatus(event, 201)
+  return adjunto
 })

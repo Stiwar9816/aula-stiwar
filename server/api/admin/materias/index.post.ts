@@ -9,6 +9,8 @@ export default defineEventHandler(async (event) => {
   if (await obtenerMateria(db, datos.slug)) {
     throw createError({ statusCode: 409, statusMessage: 'Ya existe', message: 'Ya hay una materia con ese identificador.' })
   }
+  const materia = await crearMateria(db, { ...datos, orden: 0 })
+  await revalidar(event, { materias: [datos.slug] })
   setResponseStatus(event, 201)
-  return crearMateria(db, { ...datos, orden: 0 })
+  return materia
 })

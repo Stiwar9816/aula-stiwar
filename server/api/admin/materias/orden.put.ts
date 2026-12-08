@@ -11,6 +11,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Orden no válido', message: 'La lista debe tener todas las materias, una sola vez cada una.' })
   }
   await reordenarMaterias(db, slugs)
+  await revalidar(event, {})
   setResponseStatus(event, 204)
   return null
 })

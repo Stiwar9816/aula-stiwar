@@ -10,6 +10,7 @@ export default defineEventHandler(async (event) => {
   const portada = datos.portada ?? (datos.enlace ? (await traerDatosEnlace(datos.enlace))?.portada : undefined)
   try {
     const ponencia = await crearPonencia(await useDb(), { ...datos, slug, portada, html })
+    await revalidar(event, { ponencias: true })
     setResponseStatus(event, 201)
     return ponencia
   } catch (e) {
