@@ -7,7 +7,6 @@ export default defineEventHandler(async (event) => {
   if (!(await guardarMiniaturaClase(await useDb(), materia, numero, jpeg))) {
     throw createError({ statusCode: 404, statusMessage: 'Clase no encontrada' })
   }
-  await revalidar(event, { materias: [materia] })
   setResponseStatus(event, 204)
   return null
 })

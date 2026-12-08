@@ -40,9 +40,10 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/': { isr: 300 },
-    '/materias/**': { isr: 300 },
-    '/ponencias': { isr: 300 },
+    // Las páginas con contenido del panel se generan en cada visita: lo que subes o borras se ve de inmediato.
+    '/': { headers: { 'Cache-Control': 'no-cache' } },
+    '/materias/**': { headers: { 'Cache-Control': 'no-cache' } },
+    '/ponencias': { headers: { 'Cache-Control': 'no-cache' } },
     // Cabeceras básicas para todo el sitio. No se prohíbe el iframe aquí: las presentaciones se muestran dentro de él.
     '/**': {
       headers: {
@@ -59,21 +60,13 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2026-06-30',
 
-  nitro: {
-    vercel: {
-      // Token con el que el panel pide a Vercel regenerar las páginas con caché (ver server/utils/revalidar.ts).
-      // Vercel exige al menos 32 caracteres. Sin la variable, las páginas se renuevan solo al vencer isr.
-      config: { bypassToken: process.env.ISR_BYPASS_TOKEN }
-    }
-  },
-
   vite: {
     build: {
       // Aviso informativo de Vite 8 sobre el tiempo de los plugins; no indica ningún problema.
       rolldownOptions: { checks: { pluginTimings: false } }
     }
   },
-  // Sin contenido pensado para asistentes de IA (llms.txt, versión en Markdown): ese módulo se lleva mal con isr.
+  // Sin contenido pensado para asistentes de IA (llms.txt, versión en Markdown): ese módulo se lleva mal con las páginas con caché.
   aiReady: { enabled: false },
 
   eslint: {
@@ -102,7 +95,7 @@ export default defineNuxtConfig({
     sources: ['/api/__sitemap__/urls'],
     exclude: ['/admin/**', '/diseno/**', '/buscar']
   },
-  // Sin protección de versiones: las páginas con caché (isr) no pueden convivir con la cookie que esta pone
+  // Sin protección de versiones: las páginas con caché no pueden convivir con la cookie que esta pone
   // en cada documento. Si alguien tiene la página abierta durante una publicación, basta con recargar.
   skewProtection: { enabled: false }
 })

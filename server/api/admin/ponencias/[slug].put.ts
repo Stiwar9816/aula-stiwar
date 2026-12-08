@@ -25,6 +25,5 @@ export default defineEventHandler(async (event) => {
   }
   const ponencia = await actualizarPonencia(db, slug, { ...datos, portada, ...(html ? { html } : {}), quitarHtml })
   if (!ponencia) throw createError({ statusCode: 404, statusMessage: 'Ponencia no encontrada' })
-  await revalidar(event, { ponencias: true })
   return ponencia
 })

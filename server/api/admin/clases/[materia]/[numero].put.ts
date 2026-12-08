@@ -8,6 +8,5 @@ export default defineEventHandler(async (event) => {
   const cambios = validar(esquemaCambios, campos)
   const clase = await actualizarPresentacion(await useDb(), materia, numero, { ...cambios, ...(html ? { html } : {}) })
   if (!clase) throw createError({ statusCode: 404, statusMessage: 'Clase no encontrada' })
-  await revalidar(event, { materias: [materia] })
   return clase
 })
