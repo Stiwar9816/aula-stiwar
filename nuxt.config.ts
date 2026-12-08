@@ -8,7 +8,8 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxtjs/seo',
     'nuxt-auth-utils',
-    '@vercel/speed-insights'
+    '@vercel/speed-insights',
+    '@vercel/analytics'
   ],
 
   devtools: {

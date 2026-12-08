@@ -1,138 +1,143 @@
 # Auloteca
 
-Sitio donde publico las presentaciones de mis clases de Ingeniería de Sistemas, para que los estudiantes las abran cuando quieran. Tiene una parte pública y un panel privado para subirlas.
+Biblioteca de presentaciones de clase y ponencias para Ingeniería de Sistemas (Uniclaretiana), creada por **Stiwar Asprilla**. Combina un sitio público para que los estudiantes consulten clases, materiales de apoyo y ponencias en cualquier momento, con un panel privado (`/admin`) para gestionar y publicar el contenido.
 
-Hecho con Nuxt 4, Nuxt UI (Tailwind CSS 4) y Nuxt Image. Los iconos son de Lucide. Los datos irán en Neon (Postgres) y el sitio se despliega en Vercel.
+## Qué incluye
 
-## Cómo arrancar
+- **Sitio público:** portada con acceso rápido a la última clase abierta en el navegador, publicaciones recientes, catálogo de materias ordenadas, detalle por materia con materiales de apoyo agrupados por clase, sección de ponencias (`/ponencias`) y modo claro/oscuro.
+- **Buscador global (`/buscar` y `⌘K` / `/`):** busca sobre materias, clases, ponencias y archivos adjuntos publicados.
+- **Presentaciones aisladas (`/p/<materia>/<n>/` y `/p/ponencias/<slug>/`):** archivos HTML autocontenidos (hasta 4 MB) servidos con `Content-Security-Policy: sandbox allow-scripts`, `ETag` y caché CDN (`s-maxage=60`), de modo que los scripts propios de cada presentación corren aislados de la sesión del sitio.
+- **Materiales de apoyo (`/a/<id>/<nombre>`):** hasta 30 archivos adjuntos por clase (4 MB máximo por archivo; se bloquean ejecutables).
+- **Miniaturas y Open Graph (`/m/<materia>/<n>.jpg` y `/m/ponencias/<slug>.jpg`):** al guardar una presentación en el panel se genera una miniatura JPEG en el navegador (`html-to-image`) que se usa en tarjetas y enlaces compartidos.
+- **Panel de administración (`/admin`):**
+  - Sesión cifrada (`nuxt-auth-utils`) con comparación de credenciales en tiempo constante y bloqueo temporal tras 5 intentos fallidos en 15 minutos.
+  - Gestión y reordenamiento de materias, editor de clases y ponencias (`borrador` / `publicada`) con validación HTML y vista previa.
+  - **Mantenimiento (`/admin/mantenimiento`):** descarga de copia de seguridad completa en `.zip` (`/api/admin/copia`) y generación en lote de miniaturas faltantes.
 
-Requiere Node 22 o más nuevo y pnpm 12.
+## Stack tecnológico
+
+- **Framework y UI:** Nuxt 4, Nuxt UI 4 (Tailwind CSS 4), Nuxt Image, iconos Lucide (`@iconify-json/lucide` incrustados en local).
+- **SEO y métricas:** `@nuxtjs/seo` (`sitemap.xml` dinámico, `robots.txt`, datos estructurados Schema.org) y `@vercel/speed-insights`.
+- **Base de datos:** Drizzle ORM sobre PostgreSQL — **Neon** (`@neondatabase/serverless`) en producción y **PGlite** (`@electric-sql/pglite`) en local cuando no hay `DATABASE_URL`.
+- **Pruebas y calidad:** Vitest, ESLint (`@nuxt/eslint` + `eslint-plugin-better-tailwindcss`) y `vue-tsc`.
+
+## Cómo arrancar en local
+
+Requiere **Node.js 22 o superior** y **pnpm 12**.
 
 ```bash
 pnpm install
 pnpm dev          # http://localhost:3000
-pnpm test         # pruebas de la lógica (Vitest)
-pnpm lint
-pnpm typecheck
-pnpm build        # igual que en Vercel
 ```
 
-Sin `DATABASE_URL`, el sitio usa una base local en `.data/` y la llena con materias y clases de muestra, así que no necesitas Neon para desarrollar. Para entrar al panel en local, copia `.env.example` a `.env` y pon un correo y una clave de prueba en `NUXT_ADMIN_EMAIL` y `NUXT_ADMIN_PASSWORD`; el panel está en `/admin`. Para empezar de cero, borra la carpeta `.data/`.
+### Desarrollo sin Neon
 
-En desarrollo hay una guía de diseño en `/diseno` (sitio público) y `/diseno/panel` (panel). No existe en producción.
+Si `DATABASE_URL` está vacía, el servidor crea automáticamente una base PostgreSQL local en `.data/pglite`, aplica las migraciones de `server/db/migraciones/` y la siembra con materias, clases y ponencias de muestra (`server/plugins/sembrar-dev.ts`). Para empezar desde cero, borra la carpeta `.data/`.
 
-## Subir el proyecto a GitHub
-
-El repositorio local todavía no tiene ningún commit. Desde la carpeta del proyecto:
+Para entrar al panel (`/admin`) en local:
 
 ```bash
-git branch -M main
-git add .
-git status                      # revisa que no aparezcan .env, node_modules ni .data
-git commit -m "Primera versión: portada, materias y guía de diseño"
+cp .env.example .env
 ```
 
-Después, una de estas dos formas:
+Completa `NUXT_ADMIN_EMAIL`, `NUXT_ADMIN_PASSWORD` y `NUXT_APP_SECRET` en `.env` (para desarrollo sirven valores de prueba).
 
-- Con la CLI de GitHub: `gh repo create aula-stiwar --private --source=. --push`
-- Desde la web: crea un repositorio vacío llamado `aula-stiwar` en github.com (sin README ni licencia) y ejecuta lo que GitHub te indica:
-  `git remote add origin git@github.com:<tu-usuario>/aula-stiwar.git` y `git push -u origin main`
+### Comandos útiles
 
-Déjalo privado mientras armas el panel. Los datos y las claves nunca van al repositorio: `.env` y `.data/` ya están en `.gitignore`.
+| Comando                           | Para qué                                                                |
+| --------------------------------- | ----------------------------------------------------------------------- |
+| `pnpm dev`                        | Servidor de desarrollo en `http://localhost:3000`                       |
+| `pnpm test`                       | Ejecuta pruebas unitarias y de integración (`vitest run`)               |
+| `pnpm lint`                       | Revisa código y reglas de estilos/tokens con ESLint                     |
+| `pnpm typecheck`                  | Verificación de tipos con `nuxt typecheck`                              |
+| `pnpm build`                      | Compila la aplicación igual que en Vercel                               |
+| `pnpm preview`                    | Sirve localmente la compilación de producción                           |
+| `pnpm db:generar`                 | Genera nuevas migraciones de Drizzle a partir de `server/db/esquema.ts` |
+| `pnpm db:migrar`                  | Aplica las migraciones pendientes contra `DATABASE_URL`                 |
+| `pnpm db:restaurar <archivo.zip>` | Restaura una copia de seguridad descargada desde el panel               |
 
-## Desplegar en Vercel
+## Variables de entorno
 
-1. En vercel.com entra con tu cuenta de GitHub y elige **Add New → Project**. Importa `aula-stiwar`.
-2. Vercel detecta Nuxt solo. No cambies el comando de build ni la carpeta de salida. En **Settings → General → Node.js Version** deja 22.x.
-3. Antes del primer despliegue, en **Environment Variables** agrega las que correspondan a la etapa en que estés (tabla de abajo).
-4. Pulsa **Deploy**. Cada `git push` a `main` publica en producción. Las demás ramas generan una vista previa con su propia dirección.
-5. Si quieres un dominio propio, se agrega en **Settings → Domains**. Mientras tanto vale la dirección `*.vercel.app`; ponla en `NUXT_SITE_URL` si el SEO no la detecta bien.
+| Variable              | Obligatoria en prod | Para qué                                                                                                  |
+| --------------------- | ------------------- | --------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`        | Sí                  | Cadena de conexión de Neon (usa la URL con `-pooler`). Vacía en local para usar `.data/pglite`.           |
+| `NUXT_APP_SECRET`     | Sí                  | Secreto para cifrar la cookie de sesión (mínimo 32 caracteres; genera uno con `openssl rand -base64 32`). |
+| `NUXT_ADMIN_EMAIL`    | Sí                  | Correo de acceso al panel `/admin`.                                                                       |
+| `NUXT_ADMIN_PASSWORD` | Sí                  | Clave del panel. Debe ser larga y única.                                                                  |
+| `NUXT_SITE_URL`       | No                  | URL pública para SEO y sitemap (en Vercel se detecta automáticamente).                                    |
 
-### Variables de entorno
+## Base de datos y copias de seguridad
 
-| Variable | Desde qué etapa | Para qué |
-| --- | --- | --- |
-| `NUXT_SITE_URL` | Ya | Dirección pública para SEO y mapa del sitio. Opcional en Vercel. |
-| `DATABASE_URL` | Capa de datos | Cadena de conexión de Neon. Usa la que trae `-pooler`. |
-| `NUXT_APP_SECRET` | Inicio de sesión | Texto aleatorio con el que se cifra la sesión (32 caracteres o más). Genera uno con `openssl rand -base64 32`. Sin él, el panel responde error. |
-| `NUXT_ADMIN_EMAIL` | Inicio de sesión | Correo con el que entro al panel. |
-| `NUXT_ADMIN_PASSWORD` | Inicio de sesión | Clave del panel. Larga, que no uses en otro sitio. |
+### Configurar Neon por primera vez
 
-Un cambio en las variables solo se aplica a los despliegues nuevos: después de editarlas, vuelve a desplegar.
+1. Crea un proyecto en [neon.com](https://neon.com) en la región más cercana a tu despliegue de Vercel (por defecto `iad1`).
+2. Copia la cadena de conexión con `-pooler` y configúrala como `DATABASE_URL` en Vercel (Production y Preview) y en `.env` si necesitas ejecutar comandos contra ella.
+3. Crea las tablas ejecutando una vez:
 
-### Crear la base en Neon (cuando llegue la capa de datos)
-
-1. En neon.com crea un proyecto en la región más cercana a la de Vercel (por defecto, Washington, `iad1`).
-2. Copia la cadena de conexión con pooler y guárdala como `DATABASE_URL` en Vercel (Production y Preview) y en tu `.env` local si quieres probar contra Neon.
-3. Crea las tablas una sola vez: `DATABASE_URL="<cadena>" pnpm db:migrar`.
-
-No hace falta mantener la base despierta: Neon la pausa sola y no pierde datos. La portada se regenera cada 5 minutos, así que la base solo se despierta cuando esa copia caduca.
-
-## Validar en producción etapa por etapa
-
-Después de cada despliegue, abre la dirección de Vercel y revisa lo de esa etapa. Si algo falla, el registro está en **Vercel → Deployments → el despliegue → Logs** (build) o **Logs** del proyecto (ejecución).
-
-**Ahora (portada, sin base de datos)**
-- La portada carga, con la foto, la tipografía y los beneficios; en claro y en oscuro.
-- No aparecen "Publicadas hace poco" ni "Sigue con…" (en producción no hay clases falsas).
-- `/diseno` y `/diseno/panel` responden 404.
-- `/robots.txt` bloquea `/admin` y `/sitemap.xml` abre.
-- En el celular, la portada se ve completa y sin desborde.
-
-**Capa de datos**
-- La portada muestra las clases que siembres y la lista de una materia (`/materias/<slug>`) coincide con la base.
-- `curl -I https://<sitio>/p/<materia>/1/` devuelve `content-security-policy: sandbox allow-scripts` y `cache-control` con `s-maxage=300`. La segunda petición trae `x-vercel-cache: HIT`.
-- Un borrador pedido por URL responde 404.
-
-**Inicio de sesión y panel**
-- `/admin` sin sesión lleva a `/admin/login`; `curl -i https://<sitio>/api/admin/materias` responde 401.
-- Una clave mala muestra el error y, tras cinco intentos, el bloqueo temporal.
-- Crear una materia, subir un HTML, publicarlo y abrirlo desde una ventana de incógnito.
-- Pasar la clase a borrador y comprobar que, pasados unos 5 minutos, ya no se abre.
-- Subir un archivo de más de 4 MB o que no sea HTML: mensaje claro y nada guardado.
-
-## Cómo está organizado
-
+```bash
+DATABASE_URL="<cadena-neon-pooler>" pnpm db:migrar
 ```
+
+### Respaldar y restaurar datos
+
+Desde **Mantenimiento** (`/admin/mantenimiento`) puedes descargar un archivo `.zip` con todas las materias, clases (incluidos borradores), ponencias y adjuntos. Para restaurarlo sobre una base de datos apuntada por `DATABASE_URL` en `.env`:
+
+```bash
+pnpm db:restaurar ruta/a/la-copia.zip
+```
+
+La restauración crea o actualiza los registros contenidos en el `.zip` sin eliminar contenido adicional ya existente. Como las miniaturas no viajan dentro del `.zip`, después entra a **Mantenimiento** y pulsa **Generar las que faltan**.
+
+### Verificación rápida tras desplegar
+
+- La portada carga en modo claro y oscuro sin desbordes en móvil; `/diseno` y `/diseno/panel` devuelven `404`.
+- `/robots.txt` bloquea `/admin`, `/diseno` y `/buscar`, y `/sitemap.xml` lista materias, clases y ponencias publicadas.
+- Un borrador solicitado por URL directa (`/p/<materia>/<n>/`) responde `404`.
+- Una presentación publicada devuelve `content-security-policy: sandbox allow-scripts` y `cache-control: public, s-maxage=60, stale-while-revalidate=60`.
+- `/admin` sin sesión redirige a `/admin/login`; `/api/admin/materias` sin sesión responde `401`.
+- Tras 5 intentos de login fallidos desde la misma IP en 15 minutos, `/api/auth/login` responde `429`.
+
+## Estructura del proyecto
+
+```text
 app/
   assets/css/
-    tokens.css      Todos los valores: color, tipografía, espaciado, radios, sombras
-    tema.css        Conecta los tokens con Tailwind y con Nuxt UI (sin valores nuevos)
-    main.css        Une todo
+    tokens.css          Tokens de diseño: color, tipografía, espaciado, radios y sombras
+    tema.css            Conecta los tokens con Tailwind CSS 4 y Nuxt UI
+    main.css            Punto de entrada CSS
   components/
-    base/           Piezas mínimas (BaseIcono)
-    marca/          Identidad (MarcaLogo, MarcaArco)
-    comun/          Se usan en el sitio y en el panel
-    publico/        Solo del sitio público
-    panel/          Solo del panel
-  composables/      useUltimaClase (última clase abierta, en el navegador) y useAdminApi (panel)
-  middleware/       admin.global.ts: lleva al login si no hay sesión
-  pages/admin/      Panel: login, resumen, materias y clases
+    base/               Piezas base (Icono)
+    marca/              Identidad visual (MarcaLogo, MarcaArco)
+    comun/              Compartidos entre sitio público y panel
+    publico/            Componentes del sitio público (Hero, Buscador, TarjetaMateria…)
+    panel/              Componentes del panel (FormularioClase, SubidaHtml, Adjuntos, VistaPrevia…)
+  composables/          useUltimaClase, useAdminApi, useMiniaturas
+  layouts/              default (público), panel y acceso
+  middleware/           admin.global.ts (protección de rutas /admin)
+  pages/                Portada, /materias/[slug], /ponencias, /buscar, /diseno/* y /admin/*
+  utils/                iconos.ts (catálogo único de iconos) y materia-color.ts
 server/
-  api/              Públicas (materias) y privadas (api/admin, api/auth)
-  routes/p/         Entrega las presentaciones publicadas
-  db/               Esquema de Drizzle y migraciones
-  utils/            Consultas (repositorio), acceso y validación del formulario
-  layouts/          default (público) y panel
-  utils/
-    iconos.ts       Catálogo único de iconos
+  api/                  Endpoints públicos, de autenticación (/api/auth) y privados (/api/admin)
+  db/                   Esquema Drizzle (esquema.ts) y migraciones SQL
+  middleware/           admin.ts (exige sesión en /api/admin/*)
+  plugins/              sembrar-dev.ts (datos de muestra solo en dev sin DATABASE_URL)
+  routes/               Entrega aislada de presentaciones (/p/*), miniaturas (/m/*) y adjuntos (/a/*)
+  utils/                Repositorio, acceso, copias ZIP, validación y utilidades HTTP
 shared/
-  types/            Materia, Presentacion
-  utils/            Reglas puras con sus pruebas (portada), SITIO, fechas, datos de muestra
-docs/superpowers/
-  specs/            Qué se construye y por qué
-  plans/            Pasos de construcción, tarea por tarea
+  schemas/              Esquemas Zod compartidos
+  types/                Tipos de dominio (Materia, Presentacion, Ponencia, Adjunto…)
+  utils/                SITIO, validación de HTML/adjuntos, búsqueda, fechas, portada y semilla
+scripts/                restaurar-copia.ts (CLI de restauración desde ZIP)
+tests/                  Pruebas unitarias e integración con Vitest
+public/                 Activos estáticos (foto docente, iconos, marca, og-default.jpg, vendor/)
+docs/superpowers/       Especificaciones y planes de diseño
 ```
 
-El nombre de la carpeta es el prefijo del componente: `components/publico/Hero.vue` se usa como `<PublicoHero>`.
+> En Nuxt, el nombre de la subcarpeta de `components/` actúa como prefijo: `components/publico/Hero.vue` se usa como `<PublicoHero>`.
 
-## Reglas para no perder la coherencia
+## Convenciones del proyecto
 
-- **Estilos.** Un valor nuevo de color, tamaño, radio o sombra se agrega en `tokens.css` y se expone en `tema.css`. En los componentes solo se usan las clases que salen de ahí (`bg-surface-card`, `text-ink-muted`, `text-title-2`, `rounded-lg`, `shadow-card`). El lint rechaza los colores de paleta de Tailwind (`text-green-500`).
-- **Iconos.** Se pide siempre por nombre con sentido: `<BaseIcono nombre="borrar" />` o `:icon="ICONOS.borrar"`. Nunca se escribe `i-lucide-…` fuera de `app/utils/iconos.ts`. Los iconos internos de Nuxt UI usan el mismo catálogo (`app.config.ts`).
-- **Textos del sitio.** El nombre, el autor y las descripciones están en `shared/utils/sitio.ts`.
-- **Enlaces a las clases.** Las presentaciones viven en `/p/<materia>/<n>/` y corren aisladas. Se enlazan con `<a href>` normal, nunca con el router del cliente.
-
-## Estado
-
-Construido: portada, materias, clases servidas desde la base, inicio de sesión y panel de administración (materias, clases, subida de HTML con vista previa). El plan está en `docs/superpowers/plans/2026-12-07-admin-neon.md`. Falta desplegar con Neon y hacer la verificación de producción de arriba (tarea 8 del plan).
+- **Estilos y tokens:** cualquier nuevo color, tamaño, radio o sombra se define en `app/assets/css/tokens.css` y se mapea en `app/assets/css/tema.css`. En componentes solo se usan clases semánticas (`bg-surface-card`, `text-ink-muted`, `text-title-2`, `rounded-lg`, `shadow-card`); ESLint bloquea colores crudos de paleta (`no-palette-colors`).
+- **Iconos:** siempre mediante el catálogo semántico `app/utils/iconos.ts` (`<BaseIcono nombre="borrar" />` o `:icon="ICONOS.borrar"`). No se escriben clases `i-lucide-*` fuera de ese archivo.
+- **Textos e identidad:** nombre, autor, rol y redes base viven centralizados en `shared/utils/sitio.ts`.
+- **Enlaces a presentaciones:** las rutas `/p/<materia>/<n>/` y `/p/ponencias/<slug>/` se sirven como documentos independientes fuera de la SPA; deben enlazarse con `<a href>` nativo, nunca con `<NuxtLink>`.
