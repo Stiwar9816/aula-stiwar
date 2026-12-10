@@ -6,6 +6,8 @@ const { avisar } = useAdminApi()
 const { data: materias } = await useAdminFetch<Materia[]>('/api/admin/materias')
 const materia = materias.value?.find(m => m.slug === slug)
 if (!materia) throw createError({ statusCode: 404, statusMessage: 'Materia no encontrada', fatal: true })
+const { data: clasesMateria } = await useAdminFetch<Presentacion[]>(`/api/admin/clases?materia=${slug}`)
+const unidades = computed(() => [...new Set((clasesMateria.value ?? []).map(c => c.unidad).filter((u): u is string => !!u))])
 useSeoMeta({ title: 'Nueva clase', robots: 'noindex' })
 
 async function guardado() {
@@ -22,6 +24,7 @@ async function guardado() {
     />
     <PanelFormularioClase
       :materia="materia!"
+      :unidades="unidades"
       @guardado="guardado"
     />
   </div>

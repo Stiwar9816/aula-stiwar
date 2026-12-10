@@ -11,6 +11,14 @@ export interface Materia {
   icono: ClaveIconoMateria
   color: ColorMateria
   orden: number
+  /** Unidades de la materia, en el orden en que se muestran. Las clases se asignan a una de ellas. */
+  unidades?: string[]
+}
+
+/** Un video de una clase: el enlace se pega en el panel (YouTube, Vimeo, Drive u otro). */
+export interface Video {
+  titulo: string
+  url: string
 }
 
 export interface Presentacion {
@@ -23,6 +31,9 @@ export interface Presentacion {
   estado: EstadoPresentacion
   /** Hay una miniatura guardada (se sirve en /m/<materia>/<numero>.jpg). */
   tieneMiniatura?: boolean
+  /** Unidad de la materia a la que pertenece. Sin ella, la clase se muestra suelta. */
+  unidad?: string
+  videos?: Video[]
 }
 
 /** Un archivo que acompaña una clase: taller, guía de comandos, plantilla… */

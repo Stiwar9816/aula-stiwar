@@ -23,6 +23,8 @@ export const ICONOS = {
   borrador: 'i-lucide-file-pen',
   calendario: 'i-lucide-calendar',
   adjunto: 'i-lucide-paperclip',
+  video: 'i-lucide-circle-play',
+  reproducir: 'i-lucide-play',
   descargar: 'i-lucide-download',
   copia: 'i-lucide-hard-drive-download',
   imagen: 'i-lucide-image',

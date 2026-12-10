@@ -1,4 +1,5 @@
-import { date, foreignKey, integer, pgTable, primaryKey, text, timestamp, uuid } from 'drizzle-orm/pg-core'
+import { date, foreignKey, integer, jsonb, pgTable, primaryKey, text, timestamp, uuid } from 'drizzle-orm/pg-core'
+import type { Video } from '../../shared/types/contenido'
 
 export const materias = pgTable('materias', {
   slug: text('slug').primaryKey(),
@@ -7,7 +8,8 @@ export const materias = pgTable('materias', {
   descripcion: text('descripcion').notNull().default(''),
   icono: text('icono').notNull(),
   color: integer('color').notNull(),
-  orden: integer('orden').notNull().default(0)
+  orden: integer('orden').notNull().default(0),
+  unidades: jsonb('unidades').$type<string[]>().notNull().default([])
 })
 
 export const presentaciones = pgTable('presentaciones', {
@@ -20,6 +22,8 @@ export const presentaciones = pgTable('presentaciones', {
   html: text('html').notNull(),
   /** JPEG en base64 generado desde la propia presentación; sirve de miniatura y de imagen al compartir el enlace. */
   miniatura: text('miniatura'),
+  unidad: text('unidad'),
+  videos: jsonb('videos').$type<Video[]>().notNull().default([]),
   actualizadoEn: timestamp('actualizado_en', { withTimezone: true }).notNull().defaultNow()
 }, t => [primaryKey({ columns: [t.materia, t.numero] })])
 

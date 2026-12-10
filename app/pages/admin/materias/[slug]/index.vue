@@ -3,13 +3,17 @@ definePageMeta({ layout: 'panel' })
 
 const slug = String(useRoute().params.slug)
 const { manejarError, avisar } = useAdminApi()
-const { data: materias } = await useAdminFetch<MateriaConCuentas[]>('/api/admin/materias')
+const { data: materias, refresh: refrescarMaterias } = await useAdminFetch<MateriaConCuentas[]>('/api/admin/materias')
 const materia = computed(() => materias.value?.find(m => m.slug === slug))
 if (!materia.value) throw createError({ statusCode: 404, statusMessage: 'Materia no encontrada', fatal: true })
 useSeoMeta({ title: materia.value.nombre, robots: 'noindex' })
 
 const { data: clases, refresh } = await useAdminFetch<Presentacion[]>(`/api/admin/clases?materia=${slug}`)
 const lista = computed(() => clases.value ?? [])
+
+async function unidadesCambiaron() {
+  await Promise.all([refrescarMaterias(), refresh()])
+}
 
 const borrando = ref<Presentacion>()
 const confirmando = ref(false)
@@ -65,6 +69,12 @@ async function borrar() {
       />
     </PanelEncabezadoPagina>
 
+    <PanelUnidades
+      :materia="materia!"
+      :clases="lista"
+      @cambio="unidadesCambiaron"
+    />
+
     <ComunEstadoVacio
       v-if="lista.length === 0"
       icono="presentacion"
@@ -102,7 +112,9 @@ async function borrar() {
             {{ clase.titulo }}
           </NuxtLink>
           <p class="text-small text-ink-muted">
-            {{ fechaCorta(clase.fecha) }}
+            {{ fechaCorta(clase.fecha) }}<template v-if="clase.unidad">
+              · {{ clase.unidad }}
+            </template>
           </p>
         </div>
 

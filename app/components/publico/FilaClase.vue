@@ -6,6 +6,8 @@ const props = defineProps<{
   materiaNombre?: string
   /** Cuántos archivos (talleres, guías) tiene la clase. */
   adjuntos?: number
+  /** Cuántos videos tiene la clase. */
+  videos?: number
   /** Posición en la lista, para escalonar la entrada. */
   indice?: number
 }>()
@@ -53,14 +55,29 @@ const enlace = computed(() => `/p/${props.presentacion.materia}/${props.presenta
         </span>
         <span class="mt-1 block text-small text-ink-muted">{{ presentacion.resumen }}</span>
         <span
-          v-if="adjuntos"
-          class="mt-2 inline-flex items-center gap-1.5 text-small text-brand-text"
+          v-if="adjuntos || videos"
+          class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-small text-brand-text"
         >
-          <BaseIcono
-            nombre="adjunto"
-            tamano="sm"
-          />
-          {{ adjuntos === 1 ? '1 archivo' : `${adjuntos} archivos` }}
+          <span
+            v-if="adjuntos"
+            class="inline-flex items-center gap-1.5"
+          >
+            <BaseIcono
+              nombre="adjunto"
+              tamano="sm"
+            />
+            {{ adjuntos === 1 ? '1 archivo' : `${adjuntos} archivos` }}
+          </span>
+          <span
+            v-if="videos"
+            class="inline-flex items-center gap-1.5"
+          >
+            <BaseIcono
+              nombre="video"
+              tamano="sm"
+            />
+            {{ videos === 1 ? '1 video' : `${videos} videos` }}
+          </span>
         </span>
       </span>
       <span class="hidden items-center gap-2 text-small text-ink-subtle sm:order-4 sm:flex">

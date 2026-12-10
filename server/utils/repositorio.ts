@@ -2,7 +2,7 @@ import { and, asc, desc, eq, sql } from 'drizzle-orm'
 import type { PgDatabase, PgQueryResultHKT } from 'drizzle-orm/pg-core'
 import { adjuntos, materias, ponencias, presentaciones } from '../db/esquema'
 import type { esquema } from '../db/esquema'
-import type { Adjunto, ClaveIconoMateria, ColorMateria, EstadoPresentacion, Materia, MateriaConCuentas, Ponencia, Presentacion } from '../../shared/types/contenido'
+import type { Adjunto, ClaveIconoMateria, ColorMateria, EstadoPresentacion, Materia, MateriaConCuentas, Ponencia, Presentacion, Video } from '../../shared/types/contenido'
 
 export type Db = PgDatabase<PgQueryResultHKT, typeof esquema>
 export type DatosClase = Omit<Presentacion, 'numero'> & { html: string }
@@ -14,7 +14,8 @@ const aMateria = (f: typeof materias.$inferSelect): Materia => ({
   descripcion: f.descripcion,
   icono: f.icono as ClaveIconoMateria,
   color: f.color as ColorMateria,
-  orden: f.orden
+  orden: f.orden,
+  ...(f.unidades?.length ? { unidades: f.unidades } : {})
 })
 
 const columnasClase = {
@@ -24,10 +25,16 @@ const columnasClase = {
   resumen: presentaciones.resumen,
   fecha: presentaciones.fecha,
   estado: presentaciones.estado,
-  tieneMiniatura: sql<boolean>`(${presentaciones.miniatura} is not null)`
+  tieneMiniatura: sql<boolean>`(${presentaciones.miniatura} is not null)`,
+  unidad: presentaciones.unidad,
+  videos: presentaciones.videos
 }
-const aClase = (f: { materia: string, numero: number, titulo: string, resumen: string, fecha: string, estado: string, tieneMiniatura: boolean }): Presentacion => ({
-  ...f, estado: f.estado as EstadoPresentacion, tieneMiniatura: Boolean(f.tieneMiniatura)
+const aClase = ({ unidad, videos, ...f }: { materia: string, numero: number, titulo: string, resumen: string, fecha: string, estado: string, tieneMiniatura: boolean, unidad: string | null, videos: Video[] | null }): Presentacion => ({
+  ...f,
+  estado: f.estado as EstadoPresentacion,
+  tieneMiniatura: Boolean(f.tieneMiniatura),
+  ...(unidad ? { unidad } : {}),
+  ...(videos?.length ? { videos } : {})
 })
 
 function codigoError(e: unknown): string | undefined {
@@ -75,11 +82,32 @@ export async function actualizarMateria(db: Db, slug: string, parcial: Partial<O
     ...(parcial.etiqueta !== undefined && { etiqueta: parcial.etiqueta || null }),
     ...(parcial.descripcion !== undefined && { descripcion: parcial.descripcion }),
     ...(parcial.icono !== undefined && { icono: parcial.icono }),
-    ...(parcial.color !== undefined && { color: parcial.color })
+    ...(parcial.color !== undefined && { color: parcial.color }),
+    ...(parcial.unidades !== undefined && { unidades: parcial.unidades })
   }
   if (Object.keys(cambios).length === 0) return obtenerMateria(db, slug)
   const [fila] = await db.update(materias).set(cambios).where(eq(materias.slug, slug)).returning()
   return fila ? aMateria(fila) : null
+}
+
+/** Cambia el nombre de una unidad en la lista de la materia y en todas las clases que la usan. */
+export async function renombrarUnidad(db: Db, slug: string, de: string, a: string): Promise<void> {
+  const materia = await obtenerMateria(db, slug)
+  if (!materia) return
+  if (materia.unidades?.includes(de)) {
+    await db.update(materias).set({ unidades: materia.unidades.map(u => (u === de ? a : u)) }).where(eq(materias.slug, slug))
+  }
+  await db.update(presentaciones).set({ unidad: a }).where(and(eq(presentaciones.materia, slug), eq(presentaciones.unidad, de)))
+}
+
+/** Saca una unidad de la lista de la materia; sus clases se quedan sin unidad. */
+export async function quitarUnidad(db: Db, slug: string, nombre: string): Promise<void> {
+  const materia = await obtenerMateria(db, slug)
+  if (!materia) return
+  if (materia.unidades?.includes(nombre)) {
+    await db.update(materias).set({ unidades: materia.unidades.filter(u => u !== nombre) }).where(eq(materias.slug, slug))
+  }
+  await db.update(presentaciones).set({ unidad: null }).where(and(eq(presentaciones.materia, slug), eq(presentaciones.unidad, nombre)))
 }
 
 /** Borra la materia y, por cascada, sus clases. Devuelve cuántas clases se fueron. */
@@ -153,7 +181,9 @@ export async function crearPresentacion(db: Db, datos: DatosClase): Promise<Pres
         resumen: datos.resumen,
         fecha: datos.fecha,
         estado: datos.estado,
-        html: datos.html
+        html: datos.html,
+        unidad: datos.unidad || null,
+        videos: datos.videos ?? []
       }).returning(columnasClase)
       return aClase(fila!)
     } catch (e) {
@@ -166,7 +196,7 @@ export async function actualizarPresentacion(
   db: Db,
   materia: string,
   numero: number,
-  parcial: Partial<Pick<Presentacion, 'titulo' | 'resumen' | 'fecha' | 'estado'>> & { html?: string }
+  parcial: Partial<Pick<Presentacion, 'titulo' | 'resumen' | 'fecha' | 'estado' | 'unidad' | 'videos'>> & { html?: string }
 ): Promise<Presentacion | null> {
   const [fila] = await db.update(presentaciones)
     .set({
@@ -174,6 +204,8 @@ export async function actualizarPresentacion(
       ...(parcial.resumen !== undefined && { resumen: parcial.resumen }),
       ...(parcial.fecha !== undefined && { fecha: parcial.fecha }),
       ...(parcial.estado !== undefined && { estado: parcial.estado }),
+      ...(parcial.unidad !== undefined && { unidad: parcial.unidad || null }),
+      ...(parcial.videos !== undefined && { videos: parcial.videos }),
       // Un HTML nuevo invalida la miniatura: el panel genera otra y la guarda aparte.
       ...(parcial.html !== undefined && { html: parcial.html, miniatura: null, actualizadoEn: new Date() })
     })
@@ -424,12 +456,15 @@ export async function listarAdjuntosDeTodas(db: Db): Promise<Adjunto[]> {
 
 /** Crea la materia o, si ya existe, la deja como estaba en la copia (incluido su orden). */
 export async function restaurarMateria(db: Db, m: Materia): Promise<void> {
-  const valores = { nombre: m.nombre, etiqueta: m.etiqueta || null, descripcion: m.descripcion, icono: m.icono, color: m.color, orden: m.orden }
+  const valores = { nombre: m.nombre, etiqueta: m.etiqueta || null, descripcion: m.descripcion, icono: m.icono, color: m.color, orden: m.orden, unidades: m.unidades ?? [] }
   await db.insert(materias).values({ slug: m.slug, ...valores }).onConflictDoUpdate({ target: materias.slug, set: valores })
 }
 
 export async function restaurarClase(db: Db, c: Presentacion & { html: string }): Promise<void> {
-  const valores = { titulo: c.titulo, resumen: c.resumen, fecha: c.fecha, estado: c.estado, html: c.html, miniatura: null, actualizadoEn: new Date() }
+  const valores = {
+    titulo: c.titulo, resumen: c.resumen, fecha: c.fecha, estado: c.estado, html: c.html, miniatura: null,
+    unidad: c.unidad || null, videos: c.videos ?? [], actualizadoEn: new Date()
+  }
   await db.insert(presentaciones).values({ materia: c.materia, numero: c.numero, ...valores })
     .onConflictDoUpdate({ target: [presentaciones.materia, presentaciones.numero], set: valores })
 }

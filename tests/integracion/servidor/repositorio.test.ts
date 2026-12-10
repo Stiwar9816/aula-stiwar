@@ -121,6 +121,99 @@ describe('presentaciones', () => {
   })
 })
 
+describe('unidades y videos de una clase', () => {
+  beforeEach(async () => {
+    await repo.crearMateria(db, materia('a'))
+  })
+
+  it('una clase sin unidad ni videos los deja sin definir', async () => {
+    const c = await repo.crearPresentacion(db, clase('a'))
+    expect(c.unidad).toBeUndefined()
+    expect(c.videos).toBeUndefined()
+  })
+
+  it('guarda la unidad y los videos al crear y los devuelve al listar', async () => {
+    const videos = [{ titulo: 'Resumen', url: 'https://youtu.be/dQw4w9WgXcQ' }]
+    await repo.crearPresentacion(db, { ...clase('a'), unidad: 'Unidad 1', videos })
+    const [c] = await repo.listarPresentaciones(db, { materia: 'a' })
+    expect(c).toMatchObject({ unidad: 'Unidad 1', videos })
+  })
+
+  it('al editar se cambian y una unidad vacía la quita', async () => {
+    await repo.crearPresentacion(db, { ...clase('a'), unidad: 'Unidad 1' })
+    const videos = [{ titulo: '', url: 'https://vimeo.com/123456789' }]
+    expect(await repo.actualizarPresentacion(db, 'a', 1, { unidad: 'Unidad 2', videos })).toMatchObject({ unidad: 'Unidad 2', videos })
+    const quitada = await repo.actualizarPresentacion(db, 'a', 1, { unidad: '', videos: [] })
+    expect(quitada?.unidad).toBeUndefined()
+    expect(quitada?.videos).toBeUndefined()
+  })
+
+  it('un cambio que no los menciona los conserva', async () => {
+    await repo.crearPresentacion(db, { ...clase('a'), unidad: 'Unidad 1', videos: [{ titulo: 'x', url: 'https://youtu.be/dQw4w9WgXcQ' }] })
+    const c = await repo.actualizarPresentacion(db, 'a', 1, { estado: 'borrador' })
+    expect(c).toMatchObject({ unidad: 'Unidad 1', videos: [{ titulo: 'x' }] })
+  })
+
+  it('restaurar una copia antigua, sin estos campos, no falla', async () => {
+    await repo.restaurarClase(db, { materia: 'a', numero: 1, titulo: 'Vieja', resumen: '', fecha: '2026-03-01', estado: 'publicada', html: HTML })
+    expect((await repo.obtenerPresentacion(db, 'a', 1))?.unidad).toBeUndefined()
+  })
+})
+
+describe('unidades de una materia', () => {
+  beforeEach(async () => {
+    await repo.crearMateria(db, materia('a'))
+  })
+
+  it('una materia nueva no trae unidades', async () => {
+    expect((await repo.obtenerMateria(db, 'a'))?.unidades).toBeUndefined()
+  })
+
+  it('guarda la lista en orden y se puede vaciar', async () => {
+    expect((await repo.actualizarMateria(db, 'a', { unidades: ['Unidad 2', 'Unidad 1'] }))?.unidades).toEqual(['Unidad 2', 'Unidad 1'])
+    expect((await repo.actualizarMateria(db, 'a', { unidades: [] }))?.unidades).toBeUndefined()
+  })
+
+  it('un cambio que no las menciona las conserva', async () => {
+    await repo.actualizarMateria(db, 'a', { unidades: ['Unidad 1'] })
+    expect((await repo.actualizarMateria(db, 'a', { nombre: 'Otro' }))?.unidades).toEqual(['Unidad 1'])
+  })
+
+  it('renombrar cambia la lista y las clases que la usan, solo en esa materia', async () => {
+    await repo.crearMateria(db, materia('b'))
+    await repo.actualizarMateria(db, 'a', { unidades: ['Unidad 1', 'Unidad 2'] })
+    await repo.crearPresentacion(db, { ...clase('a'), unidad: 'Unidad 1' })
+    await repo.crearPresentacion(db, { ...clase('a'), unidad: 'Unidad 2' })
+    await repo.crearPresentacion(db, { ...clase('b'), unidad: 'Unidad 1' })
+
+    await repo.renombrarUnidad(db, 'a', 'Unidad 1', 'Fundamentos')
+
+    expect((await repo.obtenerMateria(db, 'a'))?.unidades).toEqual(['Fundamentos', 'Unidad 2'])
+    expect((await repo.listarPresentaciones(db, { materia: 'a' })).map(c => c.unidad)).toEqual(['Fundamentos', 'Unidad 2'])
+    expect((await repo.listarPresentaciones(db, { materia: 'b' }))[0]?.unidad).toBe('Unidad 1')
+  })
+
+  it('renombrar también sirve si la unidad solo estaba en las clases', async () => {
+    await repo.crearPresentacion(db, { ...clase('a'), unidad: 'Suelta' })
+    await repo.renombrarUnidad(db, 'a', 'Suelta', 'Nueva')
+    expect((await repo.obtenerPresentacion(db, 'a', 1))?.unidad).toBe('Nueva')
+    expect((await repo.obtenerMateria(db, 'a'))?.unidades).toBeUndefined()
+  })
+
+  it('quitar saca la unidad de la lista y deja sus clases sin unidad', async () => {
+    await repo.actualizarMateria(db, 'a', { unidades: ['Unidad 1', 'Unidad 2'] })
+    await repo.crearPresentacion(db, { ...clase('a'), unidad: 'Unidad 1' })
+    await repo.quitarUnidad(db, 'a', 'Unidad 1')
+    expect((await repo.obtenerMateria(db, 'a'))?.unidades).toEqual(['Unidad 2'])
+    expect((await repo.obtenerPresentacion(db, 'a', 1))?.unidad).toBeUndefined()
+  })
+
+  it('la copia de seguridad restaura la lista de unidades', async () => {
+    await repo.restaurarMateria(db, materia('c', { unidades: ['Unidad 1'] }))
+    expect((await repo.obtenerMateria(db, 'c'))?.unidades).toEqual(['Unidad 1'])
+  })
+})
+
 describe('ponencias', () => {
   const ponencia = (slug: string, extra: Partial<repo.DatosPonencia> = {}): repo.DatosPonencia => ({
     slug, titulo: `Ponencia ${slug}`, resumen: '', estado: 'publicada', enlace: 'https://slides.com/x/' + slug, ...extra

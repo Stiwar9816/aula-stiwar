@@ -1,0 +1,1 @@
+ALTER TABLE "materias" ADD COLUMN "unidades" jsonb DEFAULT '[]'::jsonb NOT NULL;

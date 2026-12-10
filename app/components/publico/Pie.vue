@@ -1,24 +1,24 @@
 <script setup lang="ts">
-const { redes } = useRuntimeConfig().public;
+const { redes } = useRuntimeConfig().public
 
 // Las redes sin enlace no se muestran. Los iconos van escritos completos para que el empaquetador los incluya.
 const enlaces = computed(() =>
   [
     {
-      nombre: "LinkedIn",
+      nombre: 'LinkedIn',
       href: redes.linkedin,
-      icono: "i-simple-icons-linkedin",
+      icono: 'i-simple-icons-linkedin'
     },
-    { nombre: "GitHub", href: redes.github, icono: "i-simple-icons-github" },
-  ].filter((e) => e.href),
-);
+    { nombre: 'GitHub', href: redes.github, icono: 'i-simple-icons-github' }
+  ].filter(e => e.href)
+)
 
 const explorar = [
-  { label: "Materias", to: "/#materias" },
-  { label: "Ponencias", to: "/ponencias" },
-  { label: "Buscar", to: "/buscar" },
-];
-const anio = new Date().getFullYear();
+  { label: 'Materias', to: '/#materias' },
+  { label: 'Ponencias', to: '/ponencias' },
+  { label: 'Buscar', to: '/buscar' }
+]
+const anio = new Date().getFullYear()
 </script>
 
 <template>
@@ -32,9 +32,14 @@ const anio = new Date().getFullYear();
       </div>
 
       <nav aria-label="Explorar">
-        <p class="text-eyebrow uppercase text-on-inverse-muted">Explorar</p>
+        <p class="text-eyebrow uppercase text-on-inverse-muted">
+          Explorar
+        </p>
         <ul class="mt-3 flex flex-col gap-2">
-          <li v-for="e in explorar" :key="e.to">
+          <li
+            v-for="e in explorar"
+            :key="e.to"
+          >
             <NuxtLink
               :to="e.to"
               class="text-body text-on-inverse transition hover:underline focus-visible:outline-2 focus-visible:outline-focus"
@@ -50,7 +55,10 @@ const anio = new Date().getFullYear();
           Encuéntrame en
         </p>
         <ul class="mt-3 flex flex-col gap-2">
-          <li v-for="e in enlaces" :key="e.nombre">
+          <li
+            v-for="e in enlaces"
+            :key="e.nombre"
+          >
             <a
               :href="e.href"
               :target="e.href.startsWith('mailto:') ? undefined : '_blank'"
@@ -60,7 +68,10 @@ const anio = new Date().getFullYear();
               <span
                 class="flex size-9 items-center justify-center rounded-full bg-on-inverse/10 transition group-hover:bg-on-inverse/20"
               >
-                <UIcon :name="e.icono" class="size-4.5" />
+                <UIcon
+                  :name="e.icono"
+                  class="size-4.5"
+                />
               </span>
               <span class="group-hover:underline">{{ e.nombre }}</span>
             </a>
