@@ -149,9 +149,15 @@ async function quitar() {
           />
         </form>
         <template v-else>
-          <span class="min-w-0 flex-1 truncate text-label text-ink">{{ u }}</span>
-          <span class="text-small text-ink-muted">{{ cuantas(u) === 1 ? '1 clase' : `${cuantas(u)} clases` }}</span>
-          <div class="flex items-center">
+          <div class="min-w-0 flex-1">
+            <p class="text-label text-ink">
+              {{ u }}
+            </p>
+            <p class="text-small text-ink-muted">
+              {{ cuantas(u) === 1 ? '1 clase' : `${cuantas(u)} clases` }}
+            </p>
+          </div>
+          <div class="flex shrink-0 items-center">
             <UButton
               :icon="ICONOS.arriba"
               color="neutral"

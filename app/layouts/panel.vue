@@ -61,7 +61,10 @@ const { cerrarSesion } = useAdminApi()
         </nav>
         <UColorModeButton />
       </div>
-      <main class="mx-auto max-w-5xl p-6 sm:p-10">
+      <main
+        class="mx-auto p-6 sm:p-10"
+        :class="$route.meta.ancho === 'amplio' ? 'max-w-7xl' : 'max-w-5xl'"
+      >
         <slot />
       </main>
     </div>
