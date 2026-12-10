@@ -32,6 +32,8 @@ export function inyectarMeta(html: string, d: DatosCompartir): string {
     if (!tiene(new RegExp(`property=["']${propiedad}["']`, 'i'))) etiquetas.push(`<meta property="${propiedad}" content="${esc(valor)}">`)
   }
   if (!tiene(/<title[\s>]/i)) etiquetas.push(`<title>${esc(d.titulo)}</title>`)
+  // Sin esta etiqueta el celular dibuja la página con ancho de escritorio y la encoge: se ve diminuta o cortada.
+  if (!tiene(/name=["']viewport["']/i)) etiquetas.push('<meta name="viewport" content="width=device-width, initial-scale=1">')
   if (d.descripcion && !tiene(/name=["']description["']/i)) etiquetas.push(`<meta name="description" content="${esc(d.descripcion)}">`)
   og('og:type', 'article')
   og('og:title', d.titulo)

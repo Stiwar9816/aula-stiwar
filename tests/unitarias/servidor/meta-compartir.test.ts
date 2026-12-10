@@ -25,4 +25,10 @@ describe('inyectarMeta', () => {
     const r = inyectarMeta('<html><body><header>hola</header></body></html>', d)
     expect(r).toMatch(/^<html><title>/)
   })
+  it('agrega el viewport para el celular solo si falta', () => {
+    expect(inyectarMeta('<html><head></head></html>', d)).toContain('name="viewport" content="width=device-width, initial-scale=1"')
+    const propio = inyectarMeta('<html><head><meta name="viewport" content="width=1280"></head></html>', d)
+    expect(propio.match(/name="viewport"/g)).toHaveLength(1)
+    expect(propio).toContain('width=1280')
+  })
 })
